@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交流ナビ｜PHASE 1 参加者データ入力（単体開発・検証用）</title>
+<style>
+:root{
+  --c:#1F4E79;--c2:#2E75B6;--ok:#2E7D32;--warn:#C62828;--sub:#6B7280;--line:#E2E6EC;--bg:#F3F5F8;
+  --slack:#4A154B;--human:#D81B60;--ai:#5E35B1;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;background:var(--bg);color:#1F2937;font-size:14px;line-height:1.55}
+
+/* トップバー＆フェーズステッパー */
+.top{background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:18px;margin:0;color:var(--c)}
+.top .mut{margin-left:auto}
+
+.stepper-wrap{background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;overflow-x:auto}
+.stepper{display:flex;align-items:center;gap:6px;max-width:1280px;margin:0 auto;min-width:860px}
+.step-item{flex:1;background:#F8FAFC;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer;transition:all .15s;position:relative;text-align:left;text-decoration:none;color:inherit;display:block}
+.step-item:hover{border-color:var(--c2)}
+.step-item.done{background:#F0FDF4;border-color:#86EFAC}
+.step-item.cur{background:#EFF6FF;border-color:var(--c2);box-shadow:0 2px 8px rgba(46,117,182,.18)}
+.step-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:bold;margin-bottom:2px}
+.step-ph{color:var(--c)}
+.step-item.done .step-ph{color:var(--ok)}
+.actor-pill{font-size:10px;padding:1px 6px;border-radius:8px;color:#fff}
+.actor-pill.h{background:var(--human)}
+.actor-pill.a{background:var(--ai)}
+.actor-pill.ha{background:linear-gradient(90deg,var(--human),var(--ai))}
+.step-name{font-size:12.5px;font-weight:bold;color:#111827;white-space:nowrap}
+.step-arrow{color:#9CA3AF;font-weight:bold;font-size:14px}
+
+/* 2カラムメイン */
+.wrap{display:grid;grid-template-columns:minmax(380px,1.05fr) minmax(380px,0.95fr);gap:20px;padding:18px 20px;max-width:1280px;margin:0 auto;align-items:start}
+@media(max-width:940px){.wrap{grid-template-columns:1fr}}
+.colttl{font-size:12px;color:var(--sub);margin:0 0 6px;font-weight:bold;display:flex;align-items:center;justify-content:space-between}
+.mut{color:var(--sub);font-size:12px}
+
+/* 左：アプリカード */
+.now{background:#fff;border:2px solid var(--c2);border-radius:14px;padding:20px 22px;box-shadow:0 4px 14px rgba(46,117,182,.10);animation:fadeSlide .22s ease}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.tag-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.now .tag{display:inline-block;background:var(--c2);color:#fff;font-size:12px;font-weight:bold;padding:2px 10px;border-radius:12px}
+.now .tag.human{background:var(--human)}
+.now .tag.ai{background:var(--ai)}
+.now .tag.done{background:var(--ok)}
+.now h2{margin:0 0 6px;font-size:20px;color:#111827}
+.now p.lead{margin:0 0 14px;color:#4B5563;font-size:13.5px}
+
+.primary{display:block;width:100%;background:var(--c2);color:#fff;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:14px;font-family:inherit;transition:background .15s;text-align:center;text-decoration:none}
+.primary:hover{background:#25639c}
+.primary.ai-btn{background:var(--ai)}
+.primary.ai-btn:hover{background:#4527A0}
+.primary:disabled{background:#B8C4D2;cursor:default}
+.secondary{display:block;width:100%;background:#fff;color:var(--c2);border:1px solid var(--c2);border-radius:10px;padding:9px;font-size:13.5px;font-weight:bold;cursor:pointer;margin-top:8px;font-family:inherit;text-align:center;text-decoration:none}
+.secondary:hover{background:#F0F7FF}
+.secondary:disabled{color:#9CA3AF;border-color:#CBD5E1;cursor:default}
+
+.f{display:block;font-weight:bold;font-size:13px;margin:12px 0 4px;color:#1F2937}
+input[type=text],input[type=number],select,textarea{width:100%;border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;font-size:13.5px;font-family:inherit;background:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #CBD5E1;background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer;font-size:12.5px;font-family:inherit}
+.chip.on{background:#E3EEF9;border-color:var(--c2);color:var(--c);font-weight:bold}
+.chip.sm{padding:3px 10px;font-size:12px}
+
+.info{background:#F0F7FF;border:1px solid #BFDBFE;border-radius:8px;padding:9px 12px;font-size:13px;margin:10px 0;color:#1E3A8A}
+.okbox{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:8px;padding:9px 12px;font-size:13px;margin:10px 0;color:#065F46}
+.ai-panel{background:#F5F3FF;border:1.5px solid #DDD6FE;border-radius:10px;padding:12px 14px;margin:10px 0}
+.ai-panel-hd{font-weight:bold;color:var(--ai);font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer;background:#fff}
+.opt.best{border-color:var(--c2);background:#F0F7FF}
+.opt input{width:auto}
+.opt .r{margin-left:auto;font-weight:bold}
+.badge{font-size:11px;padding:1px 7px;border-radius:9px;background:#FEF3C7;color:#92400E;margin-left:6px}
+.badge.g{background:#DCFCE7;color:#166534}.badge.b{background:#DBEAFE;color:#1E40AF}.badge.p{background:#EDE9FE;color:#5B21B6}
+
+/* レース演出 */
+.race-box{background:#1E1B4B;color:#fff;border-radius:10px;padding:12px 14px;margin:10px 0}
+.r-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12.5px}
+.r-nm{width:84px;font-weight:bold;white-space:nowrap}
+.r-track{flex:1;background:rgba(255,255,255,.15);height:16px;border-radius:8px;overflow:hidden;position:relative}
+.r-bar{height:100%;background:linear-gradient(90deg,#38BDF8,#FACC15);width:12%;transition:width .7s cubic-bezier(.22,1,.36,1)}
+
+/* 席配置＆ドット絵カード */
+.tbl-card{border:1px solid #CBD5E1;border-radius:10px;padding:10px 12px;margin:8px 0;background:#F8FAFC}
+.tbl-hd{font-weight:bold;color:var(--c);display:flex;justify-content:space-between;margin-bottom:4px}
+.topic-tip{background:#FFFBEB;border-left:3px solid #F59E0B;padding:5px 8px;font-size:12px;margin:6px 0;color:#78350F}
+.m-chips{display:flex;flex-wrap:wrap;gap:5px}
+.m-pill{background:#fff;border:1px solid #CBD5E1;border-radius:14px;padding:2px 9px;font-size:12px;display:inline-flex;align-items:center;gap:4px}
+
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+td,th{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--sub);font-size:12px}
+
+/* 右：Slack画面 */
+.slack{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:145px 1fr;height:660px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.sside{background:var(--slack);color:#E9D8EA;padding:12px 0;font-size:13px}
+.sside .ws{color:#fff;font-weight:bold;padding:0 14px 10px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:8px}
+.sside .it{padding:6px 14px;cursor:pointer;display:flex;align-items:center;font-size:12.5px}
+.sside .it.on{background:#1164A3;color:#fff;font-weight:bold}
+.sside .it .dot{margin-left:auto;background:#E01E5A;color:#fff;border-radius:9px;font-size:10px;padding:0 6px}
+.smain{display:flex;flex-direction:column;min-width:0;min-height:0}
+.viewer{border-bottom:1px dashed #F59E0B;background:#FFFBEB;padding:7px 10px;font-size:12px}
+.viewer .chips{margin-top:4px}
+.viewer .chip{position:relative}
+.viewer .chip .pd{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:#E01E5A}
+.shead{border-bottom:1px solid var(--line);padding:9px 14px;font-weight:bold;font-size:13.5px;background:#fff}
+.sbody{padding:12px 14px;overflow:auto;flex:1;min-height:0}
+.msg{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #F3F4F6}
+.av{width:34px;height:34px;border-radius:7px;background:var(--c2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.mh{font-size:12.5px}.mh b{margin-right:6px}
+.mh .appb{font-size:10px;background:#E5E7EB;border-radius:3px;padding:1px 5px;margin-right:6px;color:#374151}
+.mt{font-size:13.5px;white-space:pre-wrap;word-break:break-word;margin-top:2px}
+.blk{white-space:normal;border-left:4px solid var(--c2);padding:8px 10px;margin-top:6px;background:#F8FAFC;border-radius:0 6px 6px 0}
+.sb{border:1px solid #BBB;background:#fff;border-radius:6px;padding:4px 11px;font-size:12.5px;cursor:pointer;margin:3px 4px 3px 0;font-weight:bold;font-family:inherit}
+.sb.p{background:#007A5A;border-color:#007A5A;color:#fff}
+.sb.on{background:#1264A3;border-color:#1264A3;color:#fff}
+.done{color:#007A5A;font-weight:bold;font-size:12.5px}
+
+/* 下部テストコントロールバー */
+.testbar{max-width:1280px;margin:0 auto 30px;padding:0 20px}
+.testin{border:2px dashed #F59E0B;background:#FFFBEB;border-radius:12px;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tb{background:#fff;border:1px solid #F59E0B;color:#92400E;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:12.5px;font-weight:bold;font-family:inherit;text-decoration:none}
+.tb:hover{background:#FEF3C7}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+
+const AV = {
+  tanaka: '👔', sato: '🐱', suzuki: '🐻', takahashi: '🐼', ito: '🦊', yamamoto: '🐧'
+};
+
+const PHASES = [
+  { id: 0, code: 'PHASE 0', title: '発起・初期設定', actor: '発起人（人間）', type: 'h', url: 'phase0.html' },
+  { id: 1, code: 'PHASE 1', title: '参加者データ入力', actor: '参加者（人間）', type: 'h', url: 'phase1.html' },
+  { id: 2, code: 'PHASE 2', title: 'AI幹事レース＆店舗決定', actor: 'AI自動処理', type: 'a', url: 'phase2.html' },
+  { id: 3, code: 'PHASE 3', title: '事前案内＆タスク分散', actor: 'AI自動通知', type: 'a', url: 'phase3.html' },
+  { id: 4, code: 'PHASE 4', title: 'リマインド＆傾斜確定', actor: '幹事（人間）➔ AI', type: 'ha', url: 'phase4.html' },
+  { id: 5, code: 'PHASE 5', title: '当日進行（席配置・席替え）', actor: 'AI ＋ 全員', type: 'ha', url: 'phase5.html' },
+  { id: 6, code: 'PHASE 6', title: '会計・精算・完了', actor: '幹事 ＋ AI', type: 'ha', url: 'phase6.html' }
+];
+
+const SHOPS = [
+  { id: 's1', name: '個室ダイニング 焔（ほむら） 新宿店', price: 5000, info: '完全個室16名まで・甲殻類NG個別対応可・駅徒歩3分', score: 'AI最有力（希望一致92%）' },
+  { id: 's2', name: '炭火焼鳥 とり源 新宿西口店', price: 4500, info: '半個室・2.5時間飲み放題付き・駅徒歩2分', score: 'コスパ枠' },
+  { id: 's3', name: '和食バル しずく 新宿南口店', price: 5500, info: '日本酒20種飲み放題・落ち着いた雰囲気', score: 'お酒重視枠' }
+];
+
+const TOPICS = [
+  { theme: '🎮 最近ハマっているゲーム・エンタメ', q: '最近一番時間を溶かしたゲームや作品は？' },
+  { theme: '🍶 おすすめのお店・おつまみトーク', q: '絶対に外さないお気に入りのお店やコンビニ飯は？' },
+  { theme: '🚀 AI活用＆チーム制作の裏話', q: '今回の開発・業務で一番「助かった！」と思った工夫は？' }
+];
+
+function createInitialState(defaultPhase = 0) {
+  return {
+    phase: defaultPhase,
+    pane: (defaultPhase === 1) ? 'dm' : 'chan',
+    viewUser: 'sato',
+    initiator: 'tanaka',
+    organizer: 'suzuki',
+    raceDone: false,
+    event: {
+      title: '制作10課・GDチーム2 決起会',
+      headcount: '6〜10名',
+      dates: ['12/11(金) 19:30〜', '12/18(金) 19:30〜', '12/22(火) 19:00〜'],
+      area: '新宿駅周辺（個室居酒屋）',
+      scope: '#gd-team2-飲み会連絡',
+      decideMethod: 'race',
+      decidedDate: '12/11(金) 19:30〜',
+      selectedShop: 's1',
+      totalBill: 30000,
+      managerPlus: 2000
+    },
+    members: [
+      { id: 'tanaka', name: '田中（発起人・部長）', role: 'manager', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: 'みんなで楽しく盛り上がりましょう！', quest: '乾杯の挨拶', paid: true },
+      { id: 'sato', name: '佐藤', role: 'member', answered: (defaultPhase > 1), dateChoice: '12/11(金)', ng: '甲殻類NG', comment: '日本酒と焼き鳥が楽しみです！', quest: 'お店予約連絡', paid: false },
+      { id: 'suzuki', name: '鈴木', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '幹事レース受けて立ちます！', quest: 'メイン幹事', paid: true },
+      { id: 'takahashi', name: '高橋', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '辛いもの苦手', comment: '席替え機能楽しみにしてます！', quest: '写真・記録係', paid: false },
+      { id: 'ito', name: '伊藤', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '二次会も行けます！', quest: '二次会リサーチ', paid: true },
+      { id: 'yamamoto', name: '山本（主役）', role: 'guest', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '歓迎会ありがとうございます！', quest: '主役（楽しむ係）', paid: true }
+    ],
+    chanMsgs: [
+      { from: '交流ナビ BOT', time: '10:00', text: '👋 チャンネルが準備されました。飲み会の進行に合わせて通知が届きます。' }
+    ],
+    dmMsgs: {
+      tanaka: [{ from: '交流ナビ BOT', time: '10:00', text: '発起人さん、初期設定が完了すると参加者へ自動募集が飛びます。' }],
+      sato: [{ from: '交流ナビ BOT', time: '10:01', text: '【制作10課・GDチーム2 決起会】日程とNG食材・ひとことを入力してください。' }],
+      suzuki: [], takahashi: [], ito: [], yamamoto: []
+    },
+    tableSeed: 0
+  };
+}
+
+function calcFee(m) {
+  if (m.role === 'guest') return 0;
+  const payers = S.members.filter(x => x.role !== 'guest');
+  const managers = S.members.filter(x => x.role === 'manager').length;
+  if (!payers.length) return 0;
+  const base = Math.round((S.event.totalBill - managers * S.event.managerPlus) / payers.length / 100) * 100;
+  return m.role === 'manager' ? base + S.event.managerPlus : base;
+}
+
+function renderRightSlack() {
+  const e = S.event;
+  const u = S.members.find(m => m.id === S.viewUser) || S.members[1];
+  const dms = S.dmMsgs[u.id] || [];
+  const needAction = (S.phase === 1 && !u.answered) || (S.phase >= 4 && calcFee(u) > 0 && !u.paid);
+
+  let bodyHtml = '';
+  if (S.pane === 'chan') {
+    bodyHtml = S.chanMsgs.map(m => `<div class="msg">
+      <div class="av">🤖</div>
+      <div style="flex:1;min-width:0">
+        <div class="mh"><b>${m.from}</b><span class="appb">アプリ</span><span class="mut">${m.time}</span></div>
+        <div class="mt">${m.text}</div>
+      </div>
+    </div>`).join('');
+  } else {
+    bodyHtml = dms.map(m => `<div class="msg">
+      <div class="av">🤖</div>
+      <div style="flex:1;min-width:0">
+        <div class="mh"><b>${m.from}</b><span class="appb">アプリ</span><span class="mut">${m.time}</span></div>
+        <div class="mt">${m.text}</div>
+      </div>
+    </div>`).join('');
+
+    if (S.phase === 1) {
+      bodyHtml += `<div class="blk">
+        <b>📝 【${e.title}】参加条件アンケート（${u.name}さん用）</b><br>
+        ${u.answered
+          ? `<span class="done">✓ 回答済み（希望：${u.dateChoice}／NG：${u.ng}）</span>`
+          : `<div style="margin-top:6px">
+              <button class="sb p" onclick="actionSubmitMemberAnswer('${u.id}')">12/11(金) ○ 参加で回答する</button>
+              <button class="sb" onclick="actionSubmitMemberAnswer('${u.id}')">△ 調整中で回答する</button>
+            </div>`}
+      </div>`;
+    }
+    if (S.phase >= 4 && calcFee(u) > 0) {
+      bodyHtml += `<div class="blk">
+        <b>💴 会費のお支払い案内：${calcFee(u).toLocaleString()}円</b><br>
+        ${u.paid
+          ? `<span class="done">✓ 支払い完了報告済み</span>`
+          : `<button class="sb p" onclick="actionPayFromSlack('${u.id}')">PayPayで支払った（報告する）</button>`}
+      </div>`;
+    }
+  }
+
+  return `<div class="slack">
+    <div class="sside">
+      <div class="ws">GDチーム2 Slack</div>
+      <div class="it ${S.pane==='chan'?'on':''}" onclick="S.pane='chan';render()">${e.scope}<span class="dot">${S.chanMsgs.length}</span></div>
+      <div class="it ${S.pane==='dm'?'on':''}" onclick="S.pane='dm';render()">🤖 交流ナビ BOT${needAction?'<span class="dot">!</span>':''}</div>
+      <div class="mut" style="color:#D1C4E9;padding:14px 12px 0;font-size:11px">右側はSlack上の見え方です。フェーズが進むとチャンネル通知や個別DMが自動で届きます。</div>
+    </div>
+    <div class="smain">
+      <div class="viewer">👤 <b>誰のSlack画面を見る？</b>（赤丸＝操作待ちあり）
+        <div class="chips">
+          ${S.members.map(m => {
+            const dot = (S.phase === 1 && !m.answered) || (S.phase >= 4 && calcFee(m) > 0 && !m.paid);
+            return `<button class="chip sm ${S.viewUser===m.id?'on':''}" onclick="S.viewUser='${m.id}';render()">${AV[m.id]||'🙂'} ${m.name.split('（')[0]}${dot?'<span class="pd"></span>':''}</button>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="shead">${S.pane === 'chan' ? e.scope : `🤖 交流ナビ BOT（${u.name}さんへのDM）`}</div>
+      <div class="sbody">${bodyHtml || '<div class="mut" style="text-align:center;padding:30px">メッセージはまだありません</div>'}</div>
+    </div>
+  </div>`;
+}
+
+
+let S = createInitialState(1);
+
+function nextStep(p) {
+  if (p >= 0 && p <= 6) {
+    window.location.href = 'phase' + p + '.html';
+  }
+}
+
+function renderStepper() {
+  return '<div class="stepper-wrap"><div class="stepper">' +
+    PHASES.map((p, idx) => {
+      const cls = idx < S.phase ? 'done' : idx === S.phase ? 'cur' : '';
+      const badgeCls = p.type === 'h' ? 'h' : p.type === 'a' ? 'a' : 'ha';
+      return (idx > 0 ? '<span class="step-arrow">➔</span>' : '') +
+      `<a class="step-item ${cls}" href="${p.url}">
+        <div class="step-top">
+          <span class="step-ph">${idx < S.phase ? '✓ ' : ''}${p.code}</span>
+          <span class="actor-pill ${badgeCls}">${p.actor}</span>
+        </div>
+        <div class="step-name">${p.title}</div>
+      </a>`;
+    }).join('') +
+  '</div></div>';
+}
+
+function renderLeftPanel() {
+  
+    const doneCnt = S.members.filter(m => m.answered).length;
+    return `<div class="now">
+      <div class="tag-row"><span class="tag human">PHASE 1｜人間：参加者</span><span class="mut">データ入力・回収状況</span></div>
+      <h2>参加者の希望データを収集中（${doneCnt}/${S.members.length}人）</h2>
+      <p class="lead">右側のSlack画面で未回答メンバー（佐藤さん）の回答ボタンを押すか、次へ進んでAI自動検討を体験できます。</p>
+      <div class="info">💡 右のSlackで「佐藤」を選択し、参加ボタンを押すとリアルタイムで状況が更新されます。</div>
+      <table>
+        <thead><tr><th>メンバー</th><th>状況</th><th>NG食材</th><th>ひとこと</th></tr></thead>
+        <tbody>
+          ${S.members.map(m => `<tr>
+            <td>${AV[m.id] || '🙂'} <b>${m.name}</b></td>
+            <td>${m.answered ? `<span class="badge g">✓ ${m.dateChoice}</span>` : '<span class="badge">回答待ち</span>'}</td>
+            <td>${m.ng}</td>
+            <td class="mut">${m.comment}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+      <button class="primary" onclick="actionToPhase2()">回答を締め切って PHASE 2（AI自動検討）へ進む ➔</button>
+    </div>`;
+    
+}
+
+
+function actionStartRecruit() {
+  if (document.getElementById('in_title')) S.event.title = document.getElementById('in_title').value || S.event.title;
+  if (document.getElementById('in_count')) S.event.headcount = document.getElementById('in_count').value || S.event.headcount;
+  if (document.getElementById('in_area')) S.event.area = document.getElementById('in_area').value || S.event.area;
+  if (document.getElementById('in_scope')) S.event.scope = document.getElementById('in_scope').value;
+  if (document.getElementById('in_method')) S.event.decideMethod = document.getElementById('in_method').value;
+
+  S.chanMsgs.push({
+    from: '交流ナビ BOT', time: '10:05',
+    text: '📣 発起人（田中）さんが「' + S.event.title + '」を起案しました！\nエリア：' + S.event.area + '／幹事決定方法：' + (S.event.decideMethod === 'race' ? '幹事選出レース' : 'ランダム選出') + '\n各メンバーのDMに回答ボタンを送りました👇'
+  });
+  S.members.forEach(m => {
+    S.dmMsgs[m.id] = [{
+      from: '交流ナビ BOT', time: '10:05',
+      text: '【' + S.event.title + '】日程とNG食材・ひとことを入力してください（30秒で完了します）。'
+    }];
+  });
+  S.viewUser = 'sato';
+  nextStep(1);
+}
+
+function actionSubmitMemberAnswer(uid) {
+  const m = S.members.find(x => x.id === uid);
+  if (m) m.answered = true;
+  render();
+}
+
+function actionToPhase2() {
+  S.members.forEach(m => m.answered = true);
+  nextStep(2);
+}
+
+function actionRunRace() {
+  const cands = S.members.filter(m => m.role !== 'guest');
+  const pick = cands[Math.floor(Math.random() * cands.length)];
+  S.organizer = pick.id;
+  S.raceDone = true;
+  S.members.forEach(m => {
+    if (m.id === pick.id) m.quest = 'メイン幹事（レース勝者）';
+    else if (m.quest === 'メイン幹事') m.quest = '会場サポート';
+  });
+  render();
+}
+
+function actionToPhase3() {
+  if (!S.raceDone) actionRunRace();
+  const shop = SHOPS.find(s => s.id === S.event.selectedShop) || SHOPS[0];
+  const org = S.members.find(x => x.id === S.organizer)?.name || '鈴木';
+  const questLines = S.members.map(m => '・' + m.name + '：【' + m.quest + '】').join('\n');
+  S.chanMsgs.push({
+    from: '交流ナビ BOT', time: '12:00',
+    text: '🎊 【要項確定 ＆ タスク分散クエスト発表】\n📅 日時：' + S.event.decidedDate + '\n🏮 お店：' + shop.name + '（' + shop.price.toLocaleString() + '円）\n👑 メイン幹事：' + org + '\n\n🎲 役割分担クエスト：\n' + questLines + '\n※キャンセル規定：3日前20%・前日50%・当日100%'
+  });
+  nextStep(3);
+}
+
+function actionToPhase4() {
+  nextStep(4);
+}
+
+function actionAddExtra() {
+  const inp = document.getElementById('extra_name');
+  const name = inp.value.trim();
+  if (!name) return;
+  const id = 'ext_' + Date.now();
+  S.members.push({
+    id, name: name + '（追加）', role: 'member', answered: true,
+    dateChoice: '12/11(金)', ng: '特になし', comment: '急遽参加します！', quest: '自由参加枠', paid: false
+  });
+  S.dmMsgs[id] = [];
+  inp.value = '';
+  render();
+}
+
+function actionToPhase5() {
+  S.members.forEach(m => {
+    const fee = calcFee(m);
+    if (!S.dmMsgs[m.id]) S.dmMsgs[m.id] = [];
+    S.dmMsgs[m.id].push({
+      from: '交流ナビ BOT', time: '前日 18:00',
+      text: '🔔 【直前リマインド】明日は「' + S.event.title + '」です！\nあなたの傾斜会費は【' + fee.toLocaleString() + '円】です。当日席配置ダッシュボードも公開されました！'
+    });
+  });
+  S.chanMsgs.push({
+    from: '交流ナビ BOT', time: '当日 18:30',
+    text: '🍻 まもなく開宴です！AIが作成した「席配置 ＆ 共通の話題ボード」を公開しました。'
+  });
+  nextStep(5);
+}
+
+function actionShuffleSeats() {
+  S.tableSeed++;
+  S.chanMsgs.push({
+    from: '交流ナビ BOT', time: '20:15',
+    text: '🔄 席替えタイム！AIが新しいテーブル分けとトークテーマを更新しました！'
+  });
+  render();
+}
+
+function actionToPhase6() {
+  nextStep(6);
+}
+
+function actionPayFromSlack(uid) {
+  const m = S.members.find(x => x.id === uid);
+  if (m) m.paid = true;
+  render();
+}
+
+function actionFinishAll() {
+  const org = S.members.find(x => x.id === S.organizer)?.name || '鈴木';
+  S.chanMsgs.push({
+    from: '交流ナビ BOT', time: '翌日 10:00',
+    text: '💐 「' + S.event.title + '」の全精算が完了しました！今回のメイン幹事 ' + org + ' さん、そして役割クエストを担当した皆さんお疲れさまでした！'
+  });
+  S.pane = 'chan';
+  render();
+  alert('PHASE 0〜6 の全シーケンスが完了しました！右側のSlackチャンネルに完了メッセージが投稿されています。');
+}
+
+
+function render() {
+  document.getElementById('app').innerHTML = `
+    <div class="top">
+      <h1>🍻 交流ナビ｜${PHASES[1].code}：${PHASES[1].title}（担当開発ページ）</h1>
+      <span class="mut">単体動作確認用（リンククリックで前後フェーズへ移動）</span>
+    </div>
+    ${renderStepper()}
+    <div class="wrap">
+      <section>
+        <div class="colttl"><span>📱 担当フェーズ操作画面（phase1.html）</span></div>
+        ${renderLeftPanel()}
+      </section>
+      <section>
+        <div class="colttl"><span>💬 Slack連動プレビュー（通知・ボット応答）</span></div>
+        ${renderRightSlack()}
+      </section>
+    </div>
+    <div class="testbar">
+      <div class="testin">
+        <b style="color:#92400E">🧪 開発ナビゲーション：</b>
+        <a class="tb" href="index.html">🏠 統合版（index.html）へ戻る</a>
+        ${1 > 0 ? `<a class="tb" href="phase${1-1}.html">◀ 前のフェーズ（phase${1-1}.html）</a>` : ''}
+        ${1 < 6 ? `<a class="tb" href="phase${1+1}.html">次のフェーズ（phase${1+1}.html）▶</a>` : ''}
+        <button class="tb" style="margin-left:auto" onclick="S=createInitialState(1);render()">🔄 このフェーズをリセット</button>
+      </div>
+    </div>
+  `;
+}
+
+render();
+</script>
+</body>
+</html>
