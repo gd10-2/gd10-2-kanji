@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>交流ナビ｜PHASE 4 リマインド＆傾斜確定（単体開発・検証用）</title>
+<title>【テスト作業版｜担当：細谷】交流ナビ PHASE 4 リマインド＆傾斜確定</title>
 <style>
 :root{
   --c:#1F4E79;--c2:#2E75B6;--ok:#2E7D32;--warn:#C62828;--sub:#6B7280;--line:#E2E6EC;--bg:#F3F5F8;
@@ -14,11 +14,16 @@ body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;bac
 
 /* トップバー＆フェーズステッパー */
 .top{background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top.test-mode{background:#FFFBEB;border-bottom:2px solid #F59E0B}
 .top h1{font-size:18px;margin:0;color:var(--c)}
 .top .mut{margin-left:auto}
+.env-badge{font-size:12px;font-weight:bold;padding:3px 10px;border-radius:6px;color:#fff;white-space:nowrap}
+.env-badge.prod{background:var(--c)}
+.env-badge.test{background:#D97706}
+.owner-pill{font-size:12px;font-weight:bold;padding:3px 10px;border-radius:14px;background:#FEF3C7;color:#92400E;border:1px solid #F59E0B}
 
 .stepper-wrap{background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;overflow-x:auto}
-.stepper{display:flex;align-items:center;gap:6px;max-width:1280px;margin:0 auto;min-width:860px}
+.stepper{display:flex;align-items:center;gap:6px;max-width:1280px;margin:0 auto;min-width:920px}
 .step-item{flex:1;background:#F8FAFC;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer;transition:all .15s;position:relative;text-align:left;text-decoration:none;color:inherit;display:block}
 .step-item:hover{border-color:var(--c2)}
 .step-item.done{background:#F0FDF4;border-color:#86EFAC}
@@ -31,6 +36,7 @@ body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;bac
 .actor-pill.a{background:var(--ai)}
 .actor-pill.ha{background:linear-gradient(90deg,var(--human),var(--ai))}
 .step-name{font-size:12.5px;font-weight:bold;color:#111827;white-space:nowrap}
+.step-owner{font-size:11px;color:#6B7280;margin-top:2px}
 .step-arrow{color:#9CA3AF;font-weight:bold;font-size:14px}
 
 /* 2カラムメイン */
@@ -41,6 +47,7 @@ body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;bac
 
 /* 左：アプリカード */
 .now{background:#fff;border:2px solid var(--c2);border-radius:14px;padding:20px 22px;box-shadow:0 4px 14px rgba(46,117,182,.10);animation:fadeSlide .22s ease}
+.now.test-card{border-color:#F59E0B;box-shadow:0 4px 14px rgba(245,158,11,.12)}
 @keyframes fadeSlide{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 .tag-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .now .tag{display:inline-block;background:var(--c2);color:#fff;font-size:12px;font-weight:bold;padding:2px 10px;border-radius:12px}
@@ -140,13 +147,13 @@ const AV = {
 };
 
 const PHASES = [
-  { id: 0, code: 'PHASE 0', title: '発起・初期設定', actor: '発起人（人間）', type: 'h', url: 'phase0.html' },
-  { id: 1, code: 'PHASE 1', title: '参加者データ入力', actor: '参加者（人間）', type: 'h', url: 'phase1.html' },
-  { id: 2, code: 'PHASE 2', title: 'AI幹事レース＆店舗決定', actor: 'AI自動処理', type: 'a', url: 'phase2.html' },
-  { id: 3, code: 'PHASE 3', title: '事前案内＆タスク分散', actor: 'AI自動通知', type: 'a', url: 'phase3.html' },
-  { id: 4, code: 'PHASE 4', title: 'リマインド＆傾斜確定', actor: '幹事（人間）➔ AI', type: 'ha', url: 'phase4.html' },
-  { id: 5, code: 'PHASE 5', title: '当日進行（席配置・席替え）', actor: 'AI ＋ 全員', type: 'ha', url: 'phase5.html' },
-  { id: 6, code: 'PHASE 6', title: '会計・精算・完了', actor: '幹事 ＋ AI', type: 'ha', url: 'phase6.html' }
+  { id: 0, code: 'PHASE 0', title: '発起・初期設定', actor: '発起人（人間）', owner: '平澤', type: 'h', url: 'phase0.html' },
+  { id: 1, code: 'PHASE 1', title: '参加者データ入力', actor: '参加者（人間）', owner: '三富', type: 'h', url: 'phase1.html' },
+  { id: 2, code: 'PHASE 2', title: 'AI幹事レース＆店舗決定', actor: 'AI自動処理', owner: '山川', type: 'a', url: 'phase2.html' },
+  { id: 3, code: 'PHASE 3', title: '事前案内＆タスク分散', actor: 'AI自動通知', owner: '山川', type: 'a', url: 'phase3.html' },
+  { id: 4, code: 'PHASE 4', title: 'リマインド＆傾斜確定', actor: '幹事（人間）➔ AI', owner: '細谷', type: 'ha', url: 'phase4.html' },
+  { id: 5, code: 'PHASE 5', title: '当日進行（席配置・席替え）', actor: 'AI ＋ 全員', owner: '末岐', type: 'ha', url: 'phase5.html' },
+  { id: 6, code: 'PHASE 6', title: '会計・精算・完了', actor: '幹事 ＋ AI', owner: '末岐', type: 'ha', url: 'phase6.html' }
 ];
 
 const SHOPS = [
@@ -298,6 +305,7 @@ function renderStepper() {
           <span class="actor-pill ${badgeCls}">${p.actor}</span>
         </div>
         <div class="step-name">${p.title}</div>
+        <div class="step-owner">担当：${p.owner}</div>
       </a>`;
     }).join('') +
   '</div></div>';
@@ -305,32 +313,32 @@ function renderStepper() {
 
 function renderLeftPanel() {
   
-    const e = S.event;
-    return `<div class="now">
-      <div class="tag-row"><span class="tag human">PHASE 4｜幹事 ➔ AI</span><span class="mut">傾斜設定・人の追加・直前リマインド</span></div>
-      <h2>幹事の微調整 ＆ AIリマインド送信</h2>
-      <p class="lead">選出された幹事が役職別の傾斜金額や飛び入り参加者を設定し、AIが全員へ個別金額を自動リマインドします。</p>
-      <div class="grid2">
-        <div><label class="f">コース総額（円）</label><input type="number" value="${e.totalBill}" onchange="S.event.totalBill=+this.value||30000;render()"></div>
-        <div><label class="f">管理職・多め負担（+円）</label><input type="number" value="${e.managerPlus}" onchange="S.event.managerPlus=+this.value||0;render()"></div>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:10px">
-        <input type="text" id="extra_name" placeholder="飛び入り参加者の名前（例：木村）">
-        <button class="secondary" style="margin-top:0;width:120px" onclick="actionAddExtra()">＋ 人を追加</button>
-      </div>
-      <table>
-        <thead><tr><th>メンバー</th><th>区分</th><th>傾斜会費</th></tr></thead>
-        <tbody>
-          ${S.members.map(m => `<tr>
-            <td>${AV[m.id]||'🙂'} ${m.name}</td>
-            <td>${m.role==='manager'?'管理職（多め）':m.role==='guest'?'主役（無料）':'一般'}</td>
-            <td><b>${calcFee(m).toLocaleString()}円</b></td>
-          </tr>`).join('')}
-        </tbody>
-      </table>
-      <button class="primary ai-btn" onclick="actionToPhase5()">確定金額をAIリマインド送信 ➔ PHASE 5（当日進行）へ ➔</button>
-    </div>`;
-    
+        const e = S.event;
+        return `<div class="now test-card">
+          <div class="tag-row"><span class="tag human">PHASE 4｜幹事 ➔ AI</span><span class="owner-pill">担当：${PHASES[4].owner}</span></div>
+          <h2>幹事の微調整 ＆ AIリマインド送信</h2>
+          <p class="lead">選出された幹事が役職別の傾斜金額や飛び入り参加者を設定し、AIが全員へ個別金額を自動リマインドします。</p>
+          <div class="grid2">
+            <div><label class="f">コース総額（円）</label><input type="number" value="${e.totalBill}" onchange="S.event.totalBill=+this.value||30000;render()"></div>
+            <div><label class="f">管理職・多め負担（+円）</label><input type="number" value="${e.managerPlus}" onchange="S.event.managerPlus=+this.value||0;render()"></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <input type="text" id="extra_name" placeholder="飛び入り参加者の名前（例：木村）">
+            <button class="secondary" style="margin-top:0;width:120px" onclick="actionAddExtra()">＋ 人を追加</button>
+          </div>
+          <table>
+            <thead><tr><th>メンバー</th><th>区分</th><th>傾斜会費</th></tr></thead>
+            <tbody>
+              ${S.members.map(m => `<tr>
+                <td>${AV[m.id]||'🙂'} ${m.name}</td>
+                <td>${m.role==='manager'?'管理職（多め）':m.role==='guest'?'主役（無料）':'一般'}</td>
+                <td><b>${calcFee(m).toLocaleString()}円</b></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+          <button class="primary ai-btn" onclick="actionToPhase5()">確定金額をAIリマインド送信 ➔ PHASE 5（当日進行）へ ➔</button>
+        </div>`;
+        
 }
 
 
@@ -457,14 +465,16 @@ function actionFinishAll() {
 
 function render() {
   document.getElementById('app').innerHTML = `
-    <div class="top">
-      <h1>🍻 交流ナビ｜${PHASES[4].code}：${PHASES[4].title}（担当開発ページ）</h1>
-      <span class="mut">単体動作確認用（リンククリックで前後フェーズへ移動）</span>
+    <div class="top test-mode">
+      <span class="env-badge test">🧪 テスト作業版</span>
+      <h1>🍻 交流ナビ｜${PHASES[4].code}：${PHASES[4].title}</h1>
+      <span class="owner-pill">👤 担当：細谷</span>
+      <span class="mut">※単体確認用（画面遷移で初期データに戻ります）</span>
     </div>
     ${renderStepper()}
     <div class="wrap">
       <section>
-        <div class="colttl"><span>📱 担当フェーズ操作画面（phase4.html）</span></div>
+        <div class="colttl"><span>📱 担当フェーズ開発画面（phase4.html｜担当：細谷）</span></div>
         ${renderLeftPanel()}
       </section>
       <section>
@@ -474,10 +484,10 @@ function render() {
     </div>
     <div class="testbar">
       <div class="testin">
-        <b style="color:#92400E">🧪 開発ナビゲーション：</b>
-        <a class="tb" href="index.html">🏠 統合版（index.html）へ戻る</a>
-        ${4 > 0 ? `<a class="tb" href="phase${4-1}.html">◀ 前のフェーズ（phase${4-1}.html）</a>` : ''}
-        ${4 < 6 ? `<a class="tb" href="phase${4+1}.html">次のフェーズ（phase${4+1}.html）▶</a>` : ''}
+        <b style="color:#92400E">🧪 テスト作業ナビ（担当：細谷）：</b>
+        <a class="tb" href="index.html">🏢 統合版（index.html）へ戻る</a>
+        ${4 > 0 ? `<a class="tb" href="phase${4-1}.html">◀ 前のフェーズ（phase${4-1}.html｜担当：${PHASES[4-1].owner}）</a>` : ''}
+        ${4 < 6 ? `<a class="tb" href="phase${4+1}.html">次のフェーズ（phase${4+1}.html｜担当：${PHASES[4+1].owner}）▶</a>` : ''}
         <button class="tb" style="margin-left:auto" onclick="S=createInitialState(4);render()">🔄 このフェーズをリセット</button>
       </div>
     </div>
