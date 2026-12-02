@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>交流ナビ｜統合プロトタイプ（PHASE 0?6）</title>
+<title>交流ナビ｜統合プロトタイプ（PHASE 0〜6）</title>
 <style>
 :root{
   --c:#1F4E79;--c2:#2E75B6;--ok:#2E7D32;--warn:#C62828;--sub:#6B7280;--line:#E2E6EC;--bg:#F3F5F8;
@@ -136,7 +136,7 @@ th{color:var(--sub);font-size:12px}
 <script>
 
 const AV = {
-  tanaka: ' ', sato: ' ', suzuki: ' ', takahashi: ' ', ito: ' ', yamamoto: ' '
+  tanaka: '👔', sato: '🐱', suzuki: '🐻', takahashi: '🐼', ito: '🦊', yamamoto: '🐧'
 };
 
 const PHASES = [
@@ -144,7 +144,7 @@ const PHASES = [
   { id: 1, code: 'PHASE 1', title: '参加者データ入力', actor: '参加者（人間）', type: 'h', url: 'phase1.html' },
   { id: 2, code: 'PHASE 2', title: 'AI幹事レース＆店舗決定', actor: 'AI自動処理', type: 'a', url: 'phase2.html' },
   { id: 3, code: 'PHASE 3', title: '事前案内＆タスク分散', actor: 'AI自動通知', type: 'a', url: 'phase3.html' },
-  { id: 4, code: 'PHASE 4', title: 'リマインド＆傾斜確定', actor: '幹事（人間）? AI', type: 'ha', url: 'phase4.html' },
+  { id: 4, code: 'PHASE 4', title: 'リマインド＆傾斜確定', actor: '幹事（人間）➔ AI', type: 'ha', url: 'phase4.html' },
   { id: 5, code: 'PHASE 5', title: '当日進行（席配置・席替え）', actor: 'AI ＋ 全員', type: 'ha', url: 'phase5.html' },
   { id: 6, code: 'PHASE 6', title: '会計・精算・完了', actor: '幹事 ＋ AI', type: 'ha', url: 'phase6.html' }
 ];
@@ -156,9 +156,9 @@ const SHOPS = [
 ];
 
 const TOPICS = [
-  { theme: '  最近ハマっているゲーム・エンタメ', q: '最近一番時間を溶かしたゲームや作品は？' },
-  { theme: '  おすすめのお店・おつまみトーク', q: '絶対に外さないお気に入りのお店やコンビニ飯は？' },
-  { theme: '  AI活用＆チーム制作の裏話', q: '今回の開発・業務で一番「助かった！」と思った工夫は？' }
+  { theme: '🎮 最近ハマっているゲーム・エンタメ', q: '最近一番時間を溶かしたゲームや作品は？' },
+  { theme: '🍶 おすすめのお店・おつまみトーク', q: '絶対に外さないお気に入りのお店やコンビニ飯は？' },
+  { theme: '🚀 AI活用＆チーム制作の裏話', q: '今回の開発・業務で一番「助かった！」と思った工夫は？' }
 ];
 
 function createInitialState(defaultPhase = 0) {
@@ -171,12 +171,12 @@ function createInitialState(defaultPhase = 0) {
     raceDone: false,
     event: {
       title: '制作10課・GDチーム2 決起会',
-      headcount: '6?10名',
-      dates: ['12/11(金) 19:30?', '12/18(金) 19:30?', '12/22(火) 19:00?'],
+      headcount: '6〜10名',
+      dates: ['12/11(金) 19:30〜', '12/18(金) 19:30〜', '12/22(火) 19:00〜'],
       area: '新宿駅周辺（個室居酒屋）',
       scope: '#gd-team2-飲み会連絡',
       decideMethod: 'race',
-      decidedDate: '12/11(金) 19:30?',
+      decidedDate: '12/11(金) 19:30〜',
       selectedShop: 's1',
       totalBill: 30000,
       managerPlus: 2000
@@ -190,7 +190,7 @@ function createInitialState(defaultPhase = 0) {
       { id: 'yamamoto', name: '山本（主役）', role: 'guest', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '歓迎会ありがとうございます！', quest: '主役（楽しむ係）', paid: true }
     ],
     chanMsgs: [
-      { from: '交流ナビ BOT', time: '10:00', text: '  チャンネルが準備されました。飲み会の進行に合わせて通知が届きます。' }
+      { from: '交流ナビ BOT', time: '10:00', text: '👋 チャンネルが準備されました。飲み会の進行に合わせて通知が届きます。' }
     ],
     dmMsgs: {
       tanaka: [{ from: '交流ナビ BOT', time: '10:00', text: '発起人さん、初期設定が完了すると参加者へ自動募集が飛びます。' }],
@@ -219,7 +219,7 @@ function renderRightSlack() {
   let bodyHtml = '';
   if (S.pane === 'chan') {
     bodyHtml = S.chanMsgs.map(m => `<div class="msg">
-      <div class="av"> </div>
+      <div class="av">🤖</div>
       <div style="flex:1;min-width:0">
         <div class="mh"><b>${m.from}</b><span class="appb">アプリ</span><span class="mut">${m.time}</span></div>
         <div class="mt">${m.text}</div>
@@ -227,7 +227,7 @@ function renderRightSlack() {
     </div>`).join('');
   } else {
     bodyHtml = dms.map(m => `<div class="msg">
-      <div class="av"> </div>
+      <div class="av">🤖</div>
       <div style="flex:1;min-width:0">
         <div class="mh"><b>${m.from}</b><span class="appb">アプリ</span><span class="mut">${m.time}</span></div>
         <div class="mt">${m.text}</div>
@@ -236,9 +236,9 @@ function renderRightSlack() {
 
     if (S.phase === 1) {
       bodyHtml += `<div class="blk">
-        <b>  【${e.title}】参加条件アンケート（${u.name}さん用）</b><br>
+        <b>📝 【${e.title}】参加条件アンケート（${u.name}さん用）</b><br>
         ${u.answered
-          ? `<span class="done">? 回答済み（希望：${u.dateChoice}／NG：${u.ng}）</span>`
+          ? `<span class="done">✓ 回答済み（希望：${u.dateChoice}／NG：${u.ng}）</span>`
           : `<div style="margin-top:6px">
               <button class="sb p" onclick="actionSubmitMemberAnswer('${u.id}')">12/11(金) ○ 参加で回答する</button>
               <button class="sb" onclick="actionSubmitMemberAnswer('${u.id}')">△ 調整中で回答する</button>
@@ -247,9 +247,9 @@ function renderRightSlack() {
     }
     if (S.phase >= 4 && calcFee(u) > 0) {
       bodyHtml += `<div class="blk">
-        <b>  会費のお支払い案内：${calcFee(u).toLocaleString()}円</b><br>
+        <b>💴 会費のお支払い案内：${calcFee(u).toLocaleString()}円</b><br>
         ${u.paid
-          ? `<span class="done">? 支払い完了報告済み</span>`
+          ? `<span class="done">✓ 支払い完了報告済み</span>`
           : `<button class="sb p" onclick="actionPayFromSlack('${u.id}')">PayPayで支払った（報告する）</button>`}
       </div>`;
     }
@@ -259,19 +259,19 @@ function renderRightSlack() {
     <div class="sside">
       <div class="ws">GDチーム2 Slack</div>
       <div class="it ${S.pane==='chan'?'on':''}" onclick="S.pane='chan';render()">${e.scope}<span class="dot">${S.chanMsgs.length}</span></div>
-      <div class="it ${S.pane==='dm'?'on':''}" onclick="S.pane='dm';render()">  交流ナビ BOT${needAction?'<span class="dot">!</span>':''}</div>
+      <div class="it ${S.pane==='dm'?'on':''}" onclick="S.pane='dm';render()">🤖 交流ナビ BOT${needAction?'<span class="dot">!</span>':''}</div>
       <div class="mut" style="color:#D1C4E9;padding:14px 12px 0;font-size:11px">右側はSlack上の見え方です。フェーズが進むとチャンネル通知や個別DMが自動で届きます。</div>
     </div>
     <div class="smain">
-      <div class="viewer">  <b>誰のSlack画面を見る？</b>（赤丸＝操作待ちあり）
+      <div class="viewer">👤 <b>誰のSlack画面を見る？</b>（赤丸＝操作待ちあり）
         <div class="chips">
           ${S.members.map(m => {
             const dot = (S.phase === 1 && !m.answered) || (S.phase >= 4 && calcFee(m) > 0 && !m.paid);
-            return `<button class="chip sm ${S.viewUser===m.id?'on':''}" onclick="S.viewUser='${m.id}';render()">${AV[m.id]||' '} ${m.name.split('（')[0]}${dot?'<span class="pd"></span>':''}</button>`;
+            return `<button class="chip sm ${S.viewUser===m.id?'on':''}" onclick="S.viewUser='${m.id}';render()">${AV[m.id]||'🙂'} ${m.name.split('（')[0]}${dot?'<span class="pd"></span>':''}</button>`;
           }).join('')}
         </div>
       </div>
-      <div class="shead">${S.pane === 'chan' ? e.scope : `  交流ナビ BOT（${u.name}さんへのDM）`}</div>
+      <div class="shead">${S.pane === 'chan' ? e.scope : `🤖 交流ナビ BOT（${u.name}さんへのDM）`}</div>
       <div class="sbody">${bodyHtml || '<div class="mut" style="text-align:center;padding:30px">メッセージはまだありません</div>'}</div>
     </div>
   </div>`;
@@ -292,10 +292,10 @@ function renderStepper() {
     PHASES.map((p, idx) => {
       const cls = idx < S.phase ? 'done' : idx === S.phase ? 'cur' : '';
       const badgeCls = p.type === 'h' ? 'h' : p.type === 'a' ? 'a' : 'ha';
-      return (idx > 0 ? '<span class="step-arrow">?</span>' : '') +
+      return (idx > 0 ? '<span class="step-arrow">➔</span>' : '') +
       `<button class="step-item ${cls}" onclick="nextStep(${p.id})">
         <div class="step-top">
-          <span class="step-ph">${idx < S.phase ? '? ' : ''}${p.code}</span>
+          <span class="step-ph">${idx < S.phase ? '✓ ' : ''}${p.code}</span>
           <span class="actor-pill ${badgeCls}">${p.actor}</span>
         </div>
         <div class="step-name">${p.title}</div>
@@ -329,12 +329,12 @@ function renderLeftPanel() {
         </div>
         <div><label class="f">AIによる幹事の決め方</label>
           <select id="in_method">
-            <option value="race" ${e.decideMethod==='race'?'selected':''}>  参加者確定後にレース演出で決定</option>
-            <option value="random" ${e.decideMethod==='random'?'selected':''}>  完全ランダム自動選出</option>
+            <option value="race" ${e.decideMethod==='race'?'selected':''}>🏁 参加者確定後にレース演出で決定</option>
+            <option value="random" ${e.decideMethod==='random'?'selected':''}>🎰 完全ランダム自動選出</option>
           </select>
         </div>
       </div>
-      <button class="primary" onclick="actionStartRecruit()">募集を開始して PHASE 1（参加者入力）へ進む ?</button>
+      <button class="primary" onclick="actionStartRecruit()">募集を開始して PHASE 1（参加者入力）へ進む ➔</button>
     </div>`;
      }
   if (p === 1) { 
@@ -343,19 +343,19 @@ function renderLeftPanel() {
       <div class="tag-row"><span class="tag human">PHASE 1｜人間：参加者</span><span class="mut">データ入力・回収状況</span></div>
       <h2>参加者の希望データを収集中（${doneCnt}/${S.members.length}人）</h2>
       <p class="lead">右側のSlack画面で未回答メンバー（佐藤さん）の回答ボタンを押すか、次へ進んでAI自動検討を体験できます。</p>
-      <div class="info">  右のSlackで「佐藤」を選択し、参加ボタンを押すとリアルタイムで状況が更新されます。</div>
+      <div class="info">💡 右のSlackで「佐藤」を選択し、参加ボタンを押すとリアルタイムで状況が更新されます。</div>
       <table>
         <thead><tr><th>メンバー</th><th>状況</th><th>NG食材</th><th>ひとこと</th></tr></thead>
         <tbody>
           ${S.members.map(m => `<tr>
-            <td>${AV[m.id] || ' '} <b>${m.name}</b></td>
-            <td>${m.answered ? `<span class="badge g">? ${m.dateChoice}</span>` : '<span class="badge">回答待ち</span>'}</td>
+            <td>${AV[m.id] || '🙂'} <b>${m.name}</b></td>
+            <td>${m.answered ? `<span class="badge g">✓ ${m.dateChoice}</span>` : '<span class="badge">回答待ち</span>'}</td>
             <td>${m.ng}</td>
             <td class="mut">${m.comment}</td>
           </tr>`).join('')}
         </tbody>
       </table>
-      <button class="primary" onclick="actionToPhase2()">回答を締め切って PHASE 2（AI自動検討）へ進む ?</button>
+      <button class="primary" onclick="actionToPhase2()">回答を締め切って PHASE 2（AI自動検討）へ進む ➔</button>
     </div>`;
      }
   if (p === 2) { 
@@ -365,29 +365,29 @@ function renderLeftPanel() {
       <h2>AIが日程・幹事・最適店舗を検討しました</h2>
       <p class="lead">全メンバーの回答（日程・NG食材「甲殻類NG」「辛いもの苦手」）をAIが自動集計し、幹事レースと店舗提案を実行します。</p>
       <div class="ai-panel">
-        <div class="ai-panel-hd">  1. AI幹事選出レース（Kan-Pilot連携）</div>
+        <div class="ai-panel-hd">🏁 1. AI幹事選出レース（Kan-Pilot連携）</div>
         <div class="race-box">
           ${S.members.filter(m => m.role !== 'guest').map(m => {
             const w = S.raceDone ? (m.id === S.organizer ? 100 : 45 + (m.name.length * 9) % 45) : 15;
-            return `<div class="r-row"><span class="r-nm">${AV[m.id]||' '} ${m.name.split('（')[0]}</span>
+            return `<div class="r-row"><span class="r-nm">${AV[m.id]||'🙂'} ${m.name.split('（')[0]}</span>
               <div class="r-track"><div class="r-bar" style="width:${w}%"></div></div></div>`;
           }).join('')}
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <button class="secondary" style="margin-top:0;width:auto;padding:7px 14px" onclick="actionRunRace()">  レースを実行する</button>
-          <span style="font-weight:bold;color:var(--ai)">${S.raceDone ? `  今回のメイン幹事：${S.members.find(x=>x.id===S.organizer)?.name} に決定！` : '※ボタンを押すと幹事が決まります'}</span>
+          <button class="secondary" style="margin-top:0;width:auto;padding:7px 14px" onclick="actionRunRace()">🎮 レースを実行する</button>
+          <span style="font-weight:bold;color:var(--ai)">${S.raceDone ? `🏆 今回のメイン幹事：${S.members.find(x=>x.id===S.organizer)?.name} に決定！` : '※ボタンを押すと幹事が決まります'}</span>
         </div>
       </div>
       <div class="ai-panel">
-        <div class="ai-panel-hd"> ? 2. 日程確定 ＆ AI店舗提案（AI幹事くん連携）</div>
-        <div class="okbox" style="margin:4px 0 8px">  最適日程：<b>${e.decidedDate}</b>（キーマン含め全員参加可能）</div>
+        <div class="ai-panel-hd">🍽️ 2. 日程確定 ＆ AI店舗提案（AI幹事くん連携）</div>
+        <div class="okbox" style="margin:4px 0 8px">📅 最適日程：<b>${e.decidedDate}</b>（キーマン含め全員参加可能）</div>
         ${SHOPS.map(s => `<label class="opt ${s.id === e.selectedShop ? 'best' : ''}">
           <input type="radio" name="shop_sel" ${s.id === e.selectedShop ? 'checked' : ''} onchange="S.event.selectedShop='${s.id}';render()">
           <div><b>${s.name}</b><span class="badge p">${s.score}</span><div class="mut">${s.info}</div></div>
           <span class="r">${s.price.toLocaleString()}円</span>
         </label>`).join('')}
       </div>
-      <button class="primary ai-btn" onclick="actionToPhase3()">要項を確定し PHASE 3（AI事前案内＆タスク分散）へ ?</button>
+      <button class="primary ai-btn" onclick="actionToPhase3()">要項を確定し PHASE 3（AI事前案内＆タスク分散）へ ➔</button>
     </div>`;
      }
   if (p === 3) { 
@@ -397,25 +397,25 @@ function renderLeftPanel() {
       <h2>AIが案内文と役割分担を自動配信しました</h2>
       <p class="lead">メイン幹事（${orgName}）の負担を減らすため、当日の役割クエストを参加者全員に自動割り振りしてSlackに通知済みです。</p>
       <div class="ai-panel">
-        <div class="ai-panel-hd">  自動生成された「タスク分散クエスト」</div>
+        <div class="ai-panel-hd">🎲 自動生成された「タスク分散クエスト」</div>
         <table>
           <thead><tr><th>担当者</th><th>割り当てクエスト</th><th>通知ステータス</th></tr></thead>
           <tbody>
             ${S.members.map(m => `<tr>
-              <td>${AV[m.id]||' '} <b>${m.name}</b></td>
+              <td>${AV[m.id]||'🙂'} <b>${m.name}</b></td>
               <td><span class="badge b">${m.quest}</span></td>
-              <td class="mut">? Slack送信済み</td>
+              <td class="mut">✓ Slack送信済み</td>
             </tr>`).join('')}
           </tbody>
         </table>
       </div>
-      <button class="primary" onclick="actionToPhase4()">PHASE 4（幹事の傾斜設定・リマインド）へ進む ?</button>
+      <button class="primary" onclick="actionToPhase4()">PHASE 4（幹事の傾斜設定・リマインド）へ進む ➔</button>
     </div>`;
      }
   if (p === 4) { 
     const e = S.event;
     return `<div class="now">
-      <div class="tag-row"><span class="tag human">PHASE 4｜幹事 ? AI</span><span class="mut">傾斜設定・人の追加・直前リマインド</span></div>
+      <div class="tag-row"><span class="tag human">PHASE 4｜幹事 ➔ AI</span><span class="mut">傾斜設定・人の追加・直前リマインド</span></div>
       <h2>幹事の微調整 ＆ AIリマインド送信</h2>
       <p class="lead">選出された幹事が役職別の傾斜金額や飛び入り参加者を設定し、AIが全員へ個別金額を自動リマインドします。</p>
       <div class="grid2">
@@ -430,13 +430,13 @@ function renderLeftPanel() {
         <thead><tr><th>メンバー</th><th>区分</th><th>傾斜会費</th></tr></thead>
         <tbody>
           ${S.members.map(m => `<tr>
-            <td>${AV[m.id]||' '} ${m.name}</td>
+            <td>${AV[m.id]||'🙂'} ${m.name}</td>
             <td>${m.role==='manager'?'管理職（多め）':m.role==='guest'?'主役（無料）':'一般'}</td>
             <td><b>${calcFee(m).toLocaleString()}円</b></td>
           </tr>`).join('')}
         </tbody>
       </table>
-      <button class="primary ai-btn" onclick="actionToPhase5()">確定金額をAIリマインド送信 ? PHASE 5（当日進行）へ ?</button>
+      <button class="primary ai-btn" onclick="actionToPhase5()">確定金額をAIリマインド送信 ➔ PHASE 5（当日進行）へ ➔</button>
     </div>`;
      }
   if (p === 5) { 
@@ -453,16 +453,16 @@ function renderLeftPanel() {
       <div class="tag-row"><span class="tag ai">PHASE 5｜AI ＋ 全員</span><span class="mut">当日進行（交流ナビ・席配置・席替え）</span></div>
       <h2>当日ダッシュボード：AI席配置 ＆ 話題提案</h2>
       <p class="lead">参加者の「ひとこと」をもとに会話が弾むテーブル分けとアイスブレイク話題を提示します。中盤の席替えもワンクリックです。</p>
-      <button class="secondary" style="margin-top:0;margin-bottom:10px" onclick="actionShuffleSeats()">  席替えシミュレーションを実行（テーブル再編成）</button>
+      <button class="secondary" style="margin-top:0;margin-bottom:10px" onclick="actionShuffleSeats()">🔄 席替えシミュレーションを実行（テーブル再編成）</button>
       ${tables.map((grp, i) => {
         const tp = TOPICS[(i + S.tableSeed) % TOPICS.length];
         return `<div class="tbl-card">
-          <div class="tbl-hd"><span>  TABLE ${i === 0 ? 'A' : 'B'}（${grp.length}名）</span><span class="badge p">AI推奨席</span></div>
-          <div class="topic-tip"><b>  ${tp.theme}</b><br>  ${tp.q}</div>
-          <div class="m-chips">${grp.map(m => `<span class="m-pill">${AV[m.id]||' '} <b>${m.name.split('（')[0]}</b> <span class="mut">「${m.comment}」</span></span>`).join('')}</div>
+          <div class="tbl-hd"><span>🪑 TABLE ${i === 0 ? 'A' : 'B'}（${grp.length}名）</span><span class="badge p">AI推奨席</span></div>
+          <div class="topic-tip"><b>💡 ${tp.theme}</b><br>💬 ${tp.q}</div>
+          <div class="m-chips">${grp.map(m => `<span class="m-pill">${AV[m.id]||'🙂'} <b>${m.name.split('（')[0]}</b> <span class="mut">「${m.comment}」</span></span>`).join('')}</div>
         </div>`;
       }).join('')}
-      <button class="primary" onclick="actionToPhase6()">宴会終了！PHASE 6（会計・集金・完了）へ進む ?</button>
+      <button class="primary" onclick="actionToPhase6()">宴会終了！PHASE 6（会計・集金・完了）へ進む ➔</button>
     </div>`;
      }
   if (p === 6) { 
@@ -477,15 +477,15 @@ function renderLeftPanel() {
           ${S.members.map((m, idx) => {
             const fee = calcFee(m);
             return `<tr>
-              <td>${AV[m.id]||' '} <b>${m.name}</b></td>
+              <td>${AV[m.id]||'🙂'} <b>${m.name}</b></td>
               <td>${fee.toLocaleString()}円</td>
-              <td>${fee === 0 ? '<span class="badge g">無料枠</span>' : `<button class="chip sm ${m.paid ? 'on' : ''}" onclick="S.members[${idx}].paid=!S.members[${idx}].paid;render()">${m.paid ? '? 回収済み' : '? 未回収（確認する）'}</button>`}</td>
+              <td>${fee === 0 ? '<span class="badge g">無料枠</span>' : `<button class="chip sm ${m.paid ? 'on' : ''}" onclick="S.members[${idx}].paid=!S.members[${idx}].paid;render()">${m.paid ? '✅ 回収済み' : '⏳ 未回収（確認する）'}</button>`}</td>
             </tr>`;
           }).join('')}
         </tbody>
       </table>
-      ${allPaid ? '<div class="okbox">  全員の集金が完了しました！</div>' : '<div class="info">? 未回収メンバーにはAIが自動で支払いリマインドDMを送信しています。</div>'}
-      <button class="primary" onclick="actionFinishAll()">  幹事を労って今回のイベントを完了する</button>
+      ${allPaid ? '<div class="okbox">🎉 全員の集金が完了しました！</div>' : '<div class="info">⏳ 未回収メンバーにはAIが自動で支払いリマインドDMを送信しています。</div>'}
+      <button class="primary" onclick="actionFinishAll()">🏁 幹事を労って今回のイベントを完了する</button>
     </div>`;
      }
 }
@@ -500,7 +500,7 @@ function actionStartRecruit() {
 
   S.chanMsgs.push({
     from: '交流ナビ BOT', time: '10:05',
-    text: '  発起人（田中）さんが「' + S.event.title + '」を起案しました！\nエリア：' + S.event.area + '／幹事決定方法：' + (S.event.decideMethod === 'race' ? '幹事選出レース' : 'ランダム選出') + '\n各メンバーのDMに回答ボタンを送りました '
+    text: '📣 発起人（田中）さんが「' + S.event.title + '」を起案しました！\nエリア：' + S.event.area + '／幹事決定方法：' + (S.event.decideMethod === 'race' ? '幹事選出レース' : 'ランダム選出') + '\n各メンバーのDMに回答ボタンを送りました👇'
   });
   S.members.forEach(m => {
     S.dmMsgs[m.id] = [{
@@ -542,7 +542,7 @@ function actionToPhase3() {
   const questLines = S.members.map(m => '・' + m.name + '：【' + m.quest + '】').join('\n');
   S.chanMsgs.push({
     from: '交流ナビ BOT', time: '12:00',
-    text: '  【要項確定 ＆ タスク分散クエスト発表】\n  日時：' + S.event.decidedDate + '\n  お店：' + shop.name + '（' + shop.price.toLocaleString() + '円）\n  メイン幹事：' + org + '\n\n  役割分担クエスト：\n' + questLines + '\n※キャンセル規定：3日前20%・前日50%・当日100%'
+    text: '🎊 【要項確定 ＆ タスク分散クエスト発表】\n📅 日時：' + S.event.decidedDate + '\n🏮 お店：' + shop.name + '（' + shop.price.toLocaleString() + '円）\n👑 メイン幹事：' + org + '\n\n🎲 役割分担クエスト：\n' + questLines + '\n※キャンセル規定：3日前20%・前日50%・当日100%'
   });
   nextStep(3);
 }
@@ -571,12 +571,12 @@ function actionToPhase5() {
     if (!S.dmMsgs[m.id]) S.dmMsgs[m.id] = [];
     S.dmMsgs[m.id].push({
       from: '交流ナビ BOT', time: '前日 18:00',
-      text: '  【直前リマインド】明日は「' + S.event.title + '」です！\nあなたの傾斜会費は【' + fee.toLocaleString() + '円】です。当日席配置ダッシュボードも公開されました！'
+      text: '🔔 【直前リマインド】明日は「' + S.event.title + '」です！\nあなたの傾斜会費は【' + fee.toLocaleString() + '円】です。当日席配置ダッシュボードも公開されました！'
     });
   });
   S.chanMsgs.push({
     from: '交流ナビ BOT', time: '当日 18:30',
-    text: '  まもなく開宴です！AIが作成した「席配置 ＆ 共通の話題ボード」を公開しました。'
+    text: '🍻 まもなく開宴です！AIが作成した「席配置 ＆ 共通の話題ボード」を公開しました。'
   });
   nextStep(5);
 }
@@ -585,7 +585,7 @@ function actionShuffleSeats() {
   S.tableSeed++;
   S.chanMsgs.push({
     from: '交流ナビ BOT', time: '20:15',
-    text: '  席替えタイム！AIが新しいテーブル分けとトークテーマを更新しました！'
+    text: '🔄 席替えタイム！AIが新しいテーブル分けとトークテーマを更新しました！'
   });
   render();
 }
@@ -604,38 +604,38 @@ function actionFinishAll() {
   const org = S.members.find(x => x.id === S.organizer)?.name || '鈴木';
   S.chanMsgs.push({
     from: '交流ナビ BOT', time: '翌日 10:00',
-    text: '  「' + S.event.title + '」の全精算が完了しました！今回のメイン幹事 ' + org + ' さん、そして役割クエストを担当した皆さんお疲れさまでした！'
+    text: '💐 「' + S.event.title + '」の全精算が完了しました！今回のメイン幹事 ' + org + ' さん、そして役割クエストを担当した皆さんお疲れさまでした！'
   });
   S.pane = 'chan';
   render();
-  alert('PHASE 0?6 の全シーケンスが完了しました！右側のSlackチャンネルに完了メッセージが投稿されています。');
+  alert('PHASE 0〜6 の全シーケンスが完了しました！右側のSlackチャンネルに完了メッセージが投稿されています。');
 }
 
 
 function render() {
   document.getElementById('app').innerHTML = `
     <div class="top">
-      <h1>  交流ナビ｜統合シーケンス・プロトタイプ</h1>
-      <span class="mut">PHASE 0（発起）? PHASE 6（会計完了）画面遷移デモ</span>
+      <h1>🍻 交流ナビ｜統合シーケンス・プロトタイプ</h1>
+      <span class="mut">PHASE 0（発起）〜 PHASE 6（会計完了）画面遷移デモ</span>
     </div>
     ${renderStepper()}
     <div class="wrap">
       <section>
-        <div class="colttl"><span>  ツール操作画面（クリックでフェーズ遷移）</span></div>
+        <div class="colttl"><span>📱 ツール操作画面（クリックでフェーズ遷移）</span></div>
         ${renderLeftPanel()}
       </section>
       <section>
-        <div class="colttl"><span>  Slack連動プレビュー（通知・ボット応答）</span></div>
+        <div class="colttl"><span>💬 Slack連動プレビュー（通知・ボット応答）</span></div>
         ${renderRightSlack()}
       </section>
     </div>
     <div class="testbar">
       <div class="testin">
-        <b style="color:#92400E">  デモ操作ショートカット：</b>
-        <button class="tb" onclick="nextStep(Math.max(0, S.phase - 1))">? 前のフェーズへ</button>
-        <button class="tb" onclick="nextStep(Math.min(6, S.phase + 1))">次のフェーズへ ?</button>
-        <a class="tb" href="phase0.html">  単体テスト版（phase0?6）を開く</a>
-        <button class="tb" style="margin-left:auto" onclick="S=createInitialState(0);render()">  最初からリセット</button>
+        <b style="color:#92400E">🧪 デモ操作ショートカット：</b>
+        <button class="tb" onclick="nextStep(Math.max(0, S.phase - 1))">◀ 前のフェーズへ</button>
+        <button class="tb" onclick="nextStep(Math.min(6, S.phase + 1))">次のフェーズへ ▶</button>
+        <a class="tb" href="phase0.html">📂 単体テスト版（phase0〜6）を開く</a>
+        <button class="tb" style="margin-left:auto" onclick="S=createInitialState(0);render()">🔄 最初からリセット</button>
       </div>
     </div>
   `;
