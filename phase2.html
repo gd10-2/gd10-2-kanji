@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>【テスト作業版｜担当：山川】交流ナビ PHASE 2 AI幹事レース＆店舗決定</title>
+<title>【テスト作業版｜担当：山川】交流ナビ PHASE 2 飲み会の要項決定（店舗）</title>
 <style>
 :root{
   --c:#1F4E79;--c2:#2E75B6;--ok:#2E7D32;--warn:#C62828;--sub:#6B7280;--line:#E2E6EC;--bg:#F3F5F8;
@@ -78,7 +78,7 @@ input[type=text],input[type=number],select,textarea{width:100%;border:1px solid 
 
 .info{background:#F0F7FF;border:1px solid #BFDBFE;border-radius:8px;padding:9px 12px;font-size:13px;margin:10px 0;color:#1E3A8A}
 .okbox{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:8px;padding:9px 12px;font-size:13px;margin:10px 0;color:#065F46}
-.ai-panel{background:#F5F3FF;border:1.5px solid #DDD6FE;border-radius:10px;padding:12px 14px;margin:10px 0}
+.ai-panel{background:#F5F3FF;border:1.5px solid #DDD6FE;border-radius:10px;padding:12px 14px;margin:12px 0}
 .ai-panel-hd{font-weight:bold;color:var(--ai);font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
 
 .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer;background:#fff}
@@ -148,8 +148,8 @@ const AV = {
 
 const PHASES = [
   { id: 0, code: 'PHASE 0', title: '発起・初期設定', actor: '発起人（人間）', owner: '平澤', type: 'h', url: 'phase0.html' },
-  { id: 1, code: 'PHASE 1', title: '参加者データ入力', actor: '参加者（人間）', owner: '三富', type: 'h', url: 'phase1.html' },
-  { id: 2, code: 'PHASE 2', title: 'AI幹事レース＆店舗決定', actor: 'AI自動処理', owner: '山川', type: 'a', url: 'phase2.html' },
+  { id: 1, code: 'PHASE 1', title: 'データ入力＆幹事レース', actor: '参加者 ➔ AI', owner: '三富', type: 'ha', url: 'phase1.html' },
+  { id: 2, code: 'PHASE 2', title: '飲み会の要項決定（店舗）', actor: 'AI自動処理', owner: '山川', type: 'a', url: 'phase2.html' },
   { id: 3, code: 'PHASE 3', title: '事前案内＆タスク分散', actor: 'AI自動通知', owner: '山川', type: 'a', url: 'phase3.html' },
   { id: 4, code: 'PHASE 4', title: 'リマインド＆傾斜確定', actor: '幹事（人間）➔ AI', owner: '細谷', type: 'ha', url: 'phase4.html' },
   { id: 5, code: 'PHASE 5', title: '当日進行（席配置・席替え）', actor: 'AI ＋ 全員', owner: '末岐', type: 'ha', url: 'phase5.html' },
@@ -157,9 +157,9 @@ const PHASES = [
 ];
 
 const SHOPS = [
-  { id: 's1', name: '個室ダイニング 焔（ほむら） 新宿店', price: 5000, info: '完全個室16名まで・甲殻類NG個別対応可・駅徒歩3分', score: 'AI最有力（希望一致92%）' },
-  { id: 's2', name: '炭火焼鳥 とり源 新宿西口店', price: 4500, info: '半個室・2.5時間飲み放題付き・駅徒歩2分', score: 'コスパ枠' },
-  { id: 's3', name: '和食バル しずく 新宿南口店', price: 5500, info: '日本酒20種飲み放題・落ち着いた雰囲気', score: 'お酒重視枠' }
+  { id: 's1', name: '個室ダイニング 焔（ほむら） 新宿店', price: 5000, info: '完全個室16名まで・甲殻類コース除外済み・駅徒歩3分', reason: '佐藤さんの「甲殻類NG」と高橋さんの「辛いもの苦手」を考慮し、個別メニュー対応可能な和食個室を選定', score: 'AI最有力（希望一致92%）' },
+  { id: 's2', name: '炭火焼鳥 とり源 新宿西口店', price: 4500, info: '半個室・2.5時間飲み放題付き・駅徒歩2分', reason: '全員のNG食材（甲殻類・激辛）を含まない串焼きコース中心のコスパ枠', score: 'コスパ枠' },
+  { id: 's3', name: '和食バル しずく 新宿南口店', price: 5500, info: '日本酒20種飲み放題・落ち着いた雰囲気', reason: '日本酒好きメンバーの「ひとこと」にマッチ＆海鮮個別差し替え対応可', score: 'お酒重視枠' }
 ];
 
 const TOPICS = [
@@ -175,7 +175,7 @@ function createInitialState(defaultPhase = 0) {
     viewUser: 'sato',
     initiator: 'tanaka',
     organizer: 'suzuki',
-    raceDone: false,
+    raceDone: (defaultPhase >= 2),
     event: {
       title: '制作10課・GDチーム2 決起会',
       headcount: '6〜10名',
@@ -191,7 +191,7 @@ function createInitialState(defaultPhase = 0) {
     members: [
       { id: 'tanaka', name: '田中（発起人・部長）', role: 'manager', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: 'みんなで楽しく盛り上がりましょう！', quest: '乾杯の挨拶', paid: true },
       { id: 'sato', name: '佐藤', role: 'member', answered: (defaultPhase > 1), dateChoice: '12/11(金)', ng: '甲殻類NG', comment: '日本酒と焼き鳥が楽しみです！', quest: 'お店予約連絡', paid: false },
-      { id: 'suzuki', name: '鈴木', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '幹事レース受けて立ちます！', quest: 'メイン幹事', paid: true },
+      { id: 'suzuki', name: '鈴木', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '幹事レース受けて立ちます！', quest: 'メイン幹事（レース勝者）', paid: true },
       { id: 'takahashi', name: '高橋', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '辛いもの苦手', comment: '席替え機能楽しみにしてます！', quest: '写真・記録係', paid: false },
       { id: 'ito', name: '伊藤', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '二次会も行けます！', quest: '二次会リサーチ', paid: true },
       { id: 'yamamoto', name: '山本（主役）', role: 'guest', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '歓迎会ありがとうございます！', quest: '主役（楽しむ係）', paid: true }
@@ -314,34 +314,40 @@ function renderStepper() {
 function renderLeftPanel() {
   
         const e = S.event;
+        const orgName = S.members.find(x => x.id === S.organizer)?.name || '鈴木';
+        const curShop = SHOPS.find(s => s.id === e.selectedShop) || SHOPS[0];
         return `<div class="now test-card">
           <div class="tag-row"><span class="tag ai">PHASE 2｜AI自動処理</span><span class="owner-pill">担当：${PHASES[2].owner}</span></div>
-          <h2>AIが日程・幹事・最適店舗を検討しました</h2>
-          <p class="lead">全メンバーの回答（日程・NG食材「甲殻類NG」「辛いもの苦手」）をAIが自動集計し、幹事レースと店舗提案を実行します。</p>
-          <div class="ai-panel">
-            <div class="ai-panel-hd">🏁 1. AI幹事選出レース（Kan-Pilot連携）</div>
-            <div class="race-box">
-              ${S.members.filter(m => m.role !== 'guest').map(m => {
-                const w = S.raceDone ? (m.id === S.organizer ? 100 : 45 + (m.name.length * 9) % 45) : 15;
-                return `<div class="r-row"><span class="r-nm">${AV[m.id]||'🙂'} ${m.name.split('（')[0]}</span>
-                  <div class="r-track"><div class="r-bar" style="width:${w}%"></div></div></div>`;
-              }).join('')}
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-              <button class="secondary" style="margin-top:0;width:auto;padding:7px 14px" onclick="actionRunRace()">🎮 レースを実行する</button>
-              <span style="font-weight:bold;color:var(--ai)">${S.raceDone ? `🏆 今回のメイン幹事：${S.members.find(x=>x.id===S.organizer)?.name} に決定！` : '※ボタンを押すと幹事が決まります'}</span>
-            </div>
+          <h2>飲み会の要項決定（AI店舗提案 ＆ NGフィルタ証明）</h2>
+          <p class="lead">PHASE 1で選出されたメイン幹事（<b>${orgName}</b>）の決定権のもと、AIが全員のNG条件を除外した実店舗候補と予約カンペを生成します。</p>
+
+          <div class="okbox" style="margin:6px 0 10px">
+            📅 <b>確定日程：${e.decidedDate}</b>（キーマン含め全員参加可能）｜👑 <b>決定権者：${orgName}</b>
           </div>
+
           <div class="ai-panel">
-            <div class="ai-panel-hd">🍽️ 2. 日程確定 ＆ AI店舗提案（AI幹事くん連携）</div>
-            <div class="okbox" style="margin:4px 0 8px">📅 最適日程：<b>${e.decidedDate}</b>（キーマン含め全員参加可能）</div>
-            ${SHOPS.map(s => `<label class="opt ${s.id === e.selectedShop ? 'best' : ''}">
-              <input type="radio" name="shop_sel" ${s.id === e.selectedShop ? 'checked' : ''} onchange="S.event.selectedShop='${s.id}';render()">
-              <div><b>${s.name}</b><span class="badge p">${s.score}</span><div class="mut">${s.info}</div></div>
+            <div class="ai-panel-hd">🍽️ 1. Gemini×検索による店舗提案（アレルギー・NG自動フィルタリング証明付き）</div>
+            ${SHOPS.map(s => `<label class="opt ${s.id === e.selectedShop ? 'best' : ''}" style="align-items:flex-start">
+              <input type="radio" name="shop_sel" style="margin-top:4px" ${s.id === e.selectedShop ? 'checked' : ''} onchange="S.event.selectedShop='${s.id}';render()">
+              <div style="flex:1">
+                <div><b>${s.name}</b><span class="badge p">${s.score}</span></div>
+                <div class="mut" style="margin-top:2px">${s.info}</div>
+                <div style="font-size:12px;color:#065F46;background:#ECFDF5;padding:4px 8px;border-radius:6px;margin-top:5px">
+                  ✅ <b>AI選定根拠：</b>${s.reason}
+                </div>
+              </div>
               <span class="r">${s.price.toLocaleString()}円</span>
             </label>`).join('')}
           </div>
-          <button class="primary ai-btn" onclick="actionToPhase3()">要項を確定し PHASE 3（AI事前案内＆タスク分散）へ ➔</button>
+
+          <div class="ai-panel">
+            <div class="ai-panel-hd">📞 2. 予約担当用トークスクリプト（自動生成カンペ）</div>
+            <div style="font-size:12.5px;background:#fff;border:1px solid #DDD6FE;border-radius:6px;padding:8px 10px;color:#374151">
+              「<b>${curShop.name}</b>」予約伝達メモ：${e.decidedDate} ／ ${S.members.length}名 ／ 甲殻類アレルギー1名・辛いもの苦手1名のため該当食材の差し替え希望
+            </div>
+          </div>
+
+          <button class="primary ai-btn" onclick="actionToPhase3()">このお店で要項を確定し PHASE 3（事前案内＆タスク分散）へ ➔</button>
         </div>`;
         
 }
@@ -374,11 +380,6 @@ function actionSubmitMemberAnswer(uid) {
   render();
 }
 
-function actionToPhase2() {
-  S.members.forEach(m => m.answered = true);
-  nextStep(2);
-}
-
 function actionRunRace() {
   const cands = S.members.filter(m => m.role !== 'guest');
   const pick = cands[Math.floor(Math.random() * cands.length)];
@@ -386,13 +387,22 @@ function actionRunRace() {
   S.raceDone = true;
   S.members.forEach(m => {
     if (m.id === pick.id) m.quest = 'メイン幹事（レース勝者）';
-    else if (m.quest === 'メイン幹事') m.quest = '会場サポート';
+    else if (m.quest.includes('メイン幹事')) m.quest = '会場サポート';
+  });
+  S.chanMsgs.push({
+    from: '交流ナビ BOT', time: '11:30',
+    text: '🏁 【幹事選出レース結果】今回のメイン幹事（お店決定権）は「' + pick.name + '」さんに決定しました！'
   });
   render();
 }
 
-function actionToPhase3() {
+function actionToPhase2() {
+  S.members.forEach(m => m.answered = true);
   if (!S.raceDone) actionRunRace();
+  nextStep(2);
+}
+
+function actionToPhase3() {
   const shop = SHOPS.find(s => s.id === S.event.selectedShop) || SHOPS[0];
   const org = S.members.find(x => x.id === S.organizer)?.name || '鈴木';
   const questLines = S.members.map(m => '・' + m.name + '：【' + m.quest + '】').join('\n');
@@ -491,8 +501,8 @@ function render() {
       <div class="testin">
         <b style="color:#92400E">🧪 テスト作業ナビ（担当：山川）：</b>
         <a class="tb" href="index.html">🏢 統合版（index.html）へ戻る</a>
-        ${2 > 0 ? `<a class="tb" href="phase${2-1}.html">◀ 前のフェーズ（phase${2-1}.html｜担当：${PHASES[2-1].owner}）</a>` : ''}
-        ${2 < 6 ? `<a class="tb" href="phase${2+1}.html">次のフェーズ（phase${2+1}.html｜担当：${PHASES[2+1].owner}）▶</a>` : ''}
+        <a class="tb" href="phase1.html">◀ 前のフェーズ（phase1.html｜担当：${PHASES[2-1].owner}）</a>
+        <a class="tb" href="phase3.html">次のフェーズ（phase3.html｜担当：${PHASES[2+1].owner}）▶</a>
         <button class="tb" style="margin-left:auto" onclick="S=createInitialState(2);render()">🔄 このフェーズをリセット</button>
       </div>
     </div>
