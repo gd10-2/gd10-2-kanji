@@ -76,6 +76,34 @@ input[type=text],input[type=number],select,textarea{width:100%;border:1px solid 
 .chip.on{background:#E3EEF9;border-color:var(--c2);color:var(--c);font-weight:bold}
 .chip.sm{padding:3px 10px;font-size:12px}
 
+/* カレンダーUI */
+.cal-wrap{border:1px solid #CBD5E1;border-radius:10px;padding:10px 12px;background:#F8FAFC;margin-top:4px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px;flex-wrap:wrap}
+.cal-nav{display:flex;align-items:center;gap:8px}
+.cal-nav button{border:1px solid #CBD5E1;background:#fff;border-radius:6px;padding:3px 9px;cursor:pointer;font-weight:bold;color:#374151}
+.cal-nav button:hover{background:#EFF6FF;border-color:var(--c2);color:var(--c)}
+.cal-title{font-weight:bold;font-size:14px;color:var(--c);min-width:96px;text-align:center}
+.cal-time{display:flex;align-items:center;gap:6px;font-size:12px;color:#4B5563}
+.time-toggle{display:inline-flex;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;background:#fff}
+.time-toggle button{border:0;background:transparent;padding:4px 10px;font-size:12px;font-weight:bold;color:#4B5563;cursor:pointer;font-family:inherit;transition:all .12s}
+.time-toggle button:hover{background:#F3F4F6}
+.time-toggle button.on{background:var(--c2);color:#fff}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-dow{font-size:11px;font-weight:bold;color:#6B7280;padding:3px 0}
+.cal-dow.sun{color:#DC2626}
+.cal-dow.sat{color:#2563EB}
+.cal-day{border:1px solid transparent;background:#fff;border-radius:7px;padding:6px 0;font-size:13px;cursor:pointer;font-family:inherit;transition:all .12s;color:#1F2937}
+.cal-day:hover{border-color:var(--c2);background:#EFF6FF}
+.cal-day.sun{color:#DC2626}
+.cal-day.sat{color:#2563EB}
+.cal-day.sel{background:var(--c2);color:#fff;font-weight:bold;border-color:var(--c);box-shadow:0 2px 5px rgba(46,117,182,.25)}
+.cal-day.empty{background:transparent;cursor:default;pointer-events:none}
+.cal-selected{margin-top:8px;padding-top:8px;border-top:1px dashed #CBD5E1}
+.cal-selected-hd{font-size:11.5px;color:#4B5563;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
+.date-pill{display:inline-flex;align-items:center;gap:5px;background:#E3EEF9;color:var(--c);border:1px solid var(--c2);border-radius:14px;padding:2px 9px;font-size:12px;font-weight:bold}
+.date-pill button{border:0;background:transparent;color:var(--c);cursor:pointer;font-weight:bold;padding:0 2px;font-size:13px;line-height:1}
+.date-pill button:hover{color:var(--warn)}
+
 .info{background:#F0F7FF;border:1px solid #BFDBFE;border-radius:8px;padding:9px 12px;font-size:13px;margin:10px 0;color:#1E3A8A}
 .okbox{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:8px;padding:9px 12px;font-size:13px;margin:10px 0;color:#065F46}
 .ai-panel{background:#F5F3FF;border:1.5px solid #DDD6FE;border-radius:10px;padding:12px 14px;margin:10px 0}
@@ -146,6 +174,8 @@ const AV = {
   tanaka: '👔', sato: '🐱', suzuki: '🐻', takahashi: '🐼', ito: '🦊', yamamoto: '🐧'
 };
 
+const DOW = ['日', '月', '火', '水', '木', '金', '土'];
+
 const PHASES = [
   { id: 0, code: 'PHASE 0', title: '発起・初期設定', actor: '発起人（人間）', owner: '平澤', type: 'h', url: 'phase0.html' },
   { id: 1, code: 'PHASE 1', title: '参加者データ入力', actor: '参加者（人間）', owner: '三富', type: 'h', url: 'phase1.html' },
@@ -168,7 +198,15 @@ const TOPICS = [
   { theme: '🚀 AI活用＆チーム制作の裏話', q: '今回の開発・業務で一番「助かった！」と思った工夫は？' }
 ];
 
+function formatDateLabel(iso, timeSlot) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  return `${m}/${d}(${DOW[dt.getDay()]}) ${timeSlot}`;
+}
+
 function createInitialState(defaultPhase = 0) {
+  const defaultSelected = ['2026-12-11', '2026-12-18', '2026-12-22'];
+  const defaultTime = '夜';
   return {
     phase: defaultPhase,
     pane: (defaultPhase === 1) ? 'dm' : 'chan',
@@ -176,14 +214,18 @@ function createInitialState(defaultPhase = 0) {
     initiator: 'tanaka',
     organizer: 'suzuki',
     raceDone: false,
+    calYear: 2026,
+    calMonth: 11, // 0-indexed (11 = 12月)
+    defaultTime: defaultTime,
     event: {
       title: '制作10課・GDチーム2 決起会',
       headcount: '6〜10名',
-      dates: ['12/11(金) 19:30〜', '12/18(金) 19:30〜', '12/22(火) 19:00〜'],
+      selectedDates: [...defaultSelected],
+      dates: defaultSelected.map(d => formatDateLabel(d, defaultTime)),
       area: '新宿駅周辺（個室居酒屋）',
       scope: '#gd-team2-飲み会連絡',
       decideMethod: 'race',
-      decidedDate: '12/11(金) 19:30〜',
+      decidedDate: '12/11(金) 夜',
       selectedShop: 's1',
       totalBill: 30000,
       managerPlus: 2000
@@ -206,6 +248,88 @@ function createInitialState(defaultPhase = 0) {
     },
     tableSeed: 0
   };
+}
+
+function syncEventDates() {
+  S.event.selectedDates.sort();
+  S.event.dates = S.event.selectedDates.map(d => formatDateLabel(d, S.defaultTime));
+}
+
+function toggleDate(iso) {
+  const idx = S.event.selectedDates.indexOf(iso);
+  if (idx >= 0) {
+    S.event.selectedDates.splice(idx, 1);
+  } else {
+    S.event.selectedDates.push(iso);
+  }
+  syncEventDates();
+  render();
+}
+
+function changeMonth(delta) {
+  S.calMonth += delta;
+  if (S.calMonth < 0) {
+    S.calMonth = 11;
+    S.calYear--;
+  } else if (S.calMonth > 11) {
+    S.calMonth = 0;
+    S.calYear++;
+  }
+  render();
+}
+
+function changeDefaultTime(val) {
+  S.defaultTime = val;
+  syncEventDates();
+  render();
+}
+
+function renderCalendar() {
+  const y = S.calYear;
+  const m = S.calMonth;
+  const firstDow = new Date(y, m, 1).getDay();
+  const lastDay = new Date(y, m + 1, 0).getDate();
+
+  let cells = DOW.map((d, i) => `<div class="cal-dow ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join('');
+  for (let i = 0; i < firstDow; i++) {
+    cells += `<div class="cal-day empty"></div>`;
+  }
+  for (let day = 1; day <= lastDay; day++) {
+    const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const dow = (firstDow + day - 1) % 7;
+    const isSel = S.event.selectedDates.includes(iso);
+    const cls = ['cal-day', dow === 0 ? 'sun' : '', dow === 6 ? 'sat' : '', isSel ? 'sel' : ''].filter(Boolean).join(' ');
+    cells += `<button type="button" class="${cls}" onclick="toggleDate('${iso}')">${day}</button>`;
+  }
+
+  const pills = S.event.selectedDates.length
+    ? S.event.selectedDates.map(iso => `<span class="date-pill">${formatDateLabel(iso, S.defaultTime)}<button type="button" title="解除" onclick="toggleDate('${iso}')">×</button></span>`).join('')
+    : `<span class="mut">カレンダーの日付をクリックして候補日を追加してください</span>`;
+
+  return `<div class="cal-wrap">
+    <div class="cal-head">
+      <div class="cal-nav">
+        <button type="button" onclick="changeMonth(-1)">◀</button>
+        <span class="cal-title">${y}年 ${m + 1}月</span>
+        <button type="button" onclick="changeMonth(1)">▶</button>
+      </div>
+      <div class="cal-time">
+        <span>時間帯:</span>
+        <div class="time-toggle">
+          <button type="button" class="${S.defaultTime==='お昼'?'on':''}" onclick="changeDefaultTime('お昼')">☀️ お昼</button>
+          <button type="button" class="${S.defaultTime==='夜'?'on':''}" onclick="changeDefaultTime('夜')">🌙 夜</button>
+        </div>
+      </div>
+    </div>
+    <div class="cal-grid">${cells}</div>
+    <div class="cal-selected">
+      <div class="cal-selected-hd">
+        <span>選択中の候補日程（<b>${S.event.selectedDates.length}件</b>）</span>
+        ${S.event.selectedDates.length ? `<button type="button" class="chip sm" onclick="S.event.selectedDates=[];syncEventDates();render()">すべてクリア</button>` : ''}
+      </div>
+      <div class="chips">${pills}</div>
+    </div>
+  </div>`;
 }
 
 function calcFee(m) {
@@ -284,7 +408,6 @@ function renderRightSlack() {
   </div>`;
 }
 
-
 let S = createInitialState(0);
 
 function nextStep(p) {
@@ -312,41 +435,46 @@ function renderStepper() {
 }
 
 function renderLeftPanel() {
-  
-        const e = S.event;
-        return `<div class="now test-card">
-          <div class="tag-row"><span class="tag human">PHASE 0｜人間：発起人</span><span class="owner-pill">担当：${PHASES[0].owner}</span></div>
-          <h2>飲み会の枠組みを初期設定しよう</h2>
-          <p class="lead">発起人は「人数・日程・お店イメージ・募集範囲・幹事の決め方」だけ入力して募集を開始します。</p>
-          <div class="grid2">
-            <div><label class="f">イベント名</label><input type="text" id="in_title" value="${e.title}"></div>
-            <div><label class="f">想定人数</label><input type="text" id="in_count" value="${e.headcount}"></div>
-          </div>
-          <div class="grid2">
-            <div><label class="f">候補日程</label><input type="text" id="in_dates" value="${e.dates.join(', ')}"></div>
-            <div><label class="f">エリア・お店イメージ</label><input type="text" id="in_area" value="${e.area}"></div>
-          </div>
-          <div class="grid2">
-            <div><label class="f">募集範囲（公開先チャンネル）</label>
-              <select id="in_scope">
-                <option ${e.scope==='#gd-team2-飲み会連絡'?'selected':''}>#gd-team2-飲み会連絡</option>
-                <option ${e.scope==='#制作10課-全体'?'selected':''}>#制作10課-全体</option>
-              </select>
-            </div>
-            <div><label class="f">AIによる幹事の決め方</label>
-              <select id="in_method">
-                <option value="race" ${e.decideMethod==='race'?'selected':''}>🏁 参加者確定後にレース演出で決定</option>
-                <option value="random" ${e.decideMethod==='random'?'selected':''}>🎰 完全ランダム自動選出</option>
-              </select>
-            </div>
-          </div>
-          <button class="primary" onclick="actionStartRecruit()">募集を開始して PHASE 1（参加者入力）へ進む ➔</button>
-        </div>`;
-        
+  const e = S.event;
+  return `<div class="now test-card">
+    <div class="tag-row"><span class="tag human">PHASE 0｜人間：発起人</span><span class="owner-pill">担当：${PHASES[0].owner}</span></div>
+    <h2>飲み会の枠組みを初期設定しよう</h2>
+    <p class="lead">発起人は「人数・日程・お店イメージ・募集範囲・幹事の決め方」だけ入力して募集を開始します。</p>
+    <div class="grid2">
+      <div><label class="f">イベント名</label><input type="text" id="in_title" value="${e.title}" oninput="S.event.title=this.value"></div>
+      <div><label class="f">想定人数</label><input type="text" id="in_count" value="${e.headcount}" oninput="S.event.headcount=this.value"></div>
+    </div>
+    <div>
+      <label class="f">候補日程（カレンダーから複数日クリックで選択）</label>
+      ${renderCalendar()}
+    </div>
+    <div>
+      <label class="f">エリア・お店イメージ</label>
+      <input type="text" id="in_area" value="${e.area}" oninput="S.event.area=this.value">
+    </div>
+    <div class="grid2">
+      <div><label class="f">募集範囲（公開先チャンネル）</label>
+        <select id="in_scope" onchange="S.event.scope=this.value;render()">
+          <option ${e.scope==='#gd-team2-飲み会連絡'?'selected':''}>#gd-team2-飲み会連絡</option>
+          <option ${e.scope==='#制作10課-全体'?'selected':''}>#制作10課-全体</option>
+        </select>
+      </div>
+      <div><label class="f">AIによる幹事の決め方</label>
+        <select id="in_method" onchange="S.event.decideMethod=this.value">
+          <option value="race" ${e.decideMethod==='race'?'selected':''}>🏁 参加者確定後にレース演出で決定</option>
+          <option value="random" ${e.decideMethod==='random'?'selected':''}>🎰 完全ランダム自動選出</option>
+        </select>
+      </div>
+    </div>
+    <button class="primary" onclick="actionStartRecruit()" ${e.selectedDates.length === 0 ? 'disabled' : ''}>募集を開始して PHASE 1（参加者入力）へ進む ➔</button>
+  </div>`;
 }
 
-
 function actionStartRecruit() {
+  if (!S.event.selectedDates.length) {
+    alert('候補日程を1日以上選択してください。');
+    return;
+  }
   if (document.getElementById('in_title')) S.event.title = document.getElementById('in_title').value || S.event.title;
   if (document.getElementById('in_count')) S.event.headcount = document.getElementById('in_count').value || S.event.headcount;
   if (document.getElementById('in_area')) S.event.area = document.getElementById('in_area').value || S.event.area;
@@ -355,7 +483,7 @@ function actionStartRecruit() {
 
   S.chanMsgs.push({
     from: '交流ナビ BOT', time: '10:05',
-    text: '📣 発起人（田中）さんが「' + S.event.title + '」を起案しました！\nエリア：' + S.event.area + '／幹事決定方法：' + (S.event.decideMethod === 'race' ? '幹事選出レース' : 'ランダム選出') + '\n各メンバーのDMに回答ボタンを送りました👇'
+    text: '📣 発起人（田中）さんが「' + S.event.title + '」を起案しました！\n候補日程：' + S.event.dates.join(' / ') + '\nエリア：' + S.event.area + '／幹事決定方法：' + (S.event.decideMethod === 'race' ? '幹事選出レース' : 'ランダム選出') + '\n各メンバーのDMに回答ボタンを送りました👇'
   });
   S.members.forEach(m => {
     S.dmMsgs[m.id] = [{
@@ -465,7 +593,6 @@ function actionFinishAll() {
   render();
   alert('PHASE 0〜6 の全シーケンスが完了しました！右側のSlackチャンネルに完了メッセージが投稿されています。');
 }
-
 
 function render() {
   document.getElementById('app').innerHTML = `
