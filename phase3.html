@@ -72,21 +72,28 @@ input[type=text],input[type=number],select,textarea{width:100%;border:1px solid 
 @media(max-width:560px){.grid2{grid-template-columns:1fr}}
 
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid #CBD5E1;background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer;font-size:12.5px;font-family:inherit}
+.chip{border:1px solid #CBD5E1;background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer;font-size:12.5px;font-family:inherit;transition:all .12s}
+.chip:hover{border-color:var(--c2)}
 .chip.on{background:#E3EEF9;border-color:var(--c2);color:var(--c);font-weight:bold}
 .chip.sm{padding:3px 10px;font-size:12px}
 
 .info{background:#F0F7FF;border:1px solid #BFDBFE;border-radius:8px;padding:9px 12px;font-size:13px;margin:10px 0;color:#1E3A8A}
 .okbox{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:8px;padding:9px 12px;font-size:13px;margin:10px 0;color:#065F46}
-.ai-panel{background:#F5F3FF;border:1.5px solid #DDD6FE;border-radius:10px;padding:12px 14px;margin:10px 0}
-.ai-panel-hd{font-weight:bold;color:var(--ai);font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.ai-panel{background:#F5F3FF;border:1.5px solid #DDD6FE;border-radius:10px;padding:12px 14px;margin:12px 0}
+.ai-panel-hd{font-weight:bold;color:var(--ai);font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap}
+.manual-box{background:#fff;border:1px dashed #93C5FD;border-radius:8px;padding:10px 12px;margin-top:10px}
+
+/* トグルスイッチUI */
+.toggle-wrap{display:inline-flex;background:#E2E8F0;border-radius:20px;padding:2px;gap:2px}
+.toggle-btn{border:0;background:transparent;border-radius:16px;padding:4px 12px;font-size:12px;font-weight:bold;cursor:pointer;color:#475569;font-family:inherit;transition:all .15s}
+.toggle-btn.active{background:#fff;color:var(--ai);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 
 .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer;background:#fff}
 .opt.best{border-color:var(--c2);background:#F0F7FF}
 .opt input{width:auto}
-.opt .r{margin-left:auto;font-weight:bold}
+.opt .r{margin-left:auto;font-weight:bold;white-space:nowrap}
 .badge{font-size:11px;padding:1px 7px;border-radius:9px;background:#FEF3C7;color:#92400E;margin-left:6px}
-.badge.g{background:#DCFCE7;color:#166534}.badge.b{background:#DBEAFE;color:#1E40AF}.badge.p{background:#EDE9FE;color:#5B21B6}
+.badge.g{background:#DCFCE7;color:#166534}.badge.b{background:#DBEAFE;color:#1E40AF}.badge.p{background:#EDE9FE;color:#5B21B6}.badge.m{background:#E0F2FE;color:#0369A1}
 
 /* レース演出 */
 .race-box{background:#1E1B4B;color:#fff;border-radius:10px;padding:12px 14px;margin:10px 0}
@@ -148,18 +155,18 @@ const AV = {
 
 const PHASES = [
   { id: 0, code: 'PHASE 0', title: '発起・初期設定', actor: '発起人（人間）', owner: '平澤', type: 'h', url: 'phase0.html' },
-  { id: 1, code: 'PHASE 1', title: '参加者データ入力', actor: '参加者（人間）', owner: '三富', type: 'h', url: 'phase1.html' },
-  { id: 2, code: 'PHASE 2', title: 'AI幹事レース＆店舗決定', actor: 'AI自動処理', owner: '山川', type: 'a', url: 'phase2.html' },
-  { id: 3, code: 'PHASE 3', title: '事前案内＆タスク分散', actor: 'AI自動通知', owner: '山川', type: 'a', url: 'phase3.html' },
+  { id: 1, code: 'PHASE 1', title: 'データ入力＆幹事レース', actor: '参加者 ➔ AI', owner: '三富', type: 'ha', url: 'phase1.html' },
+  { id: 2, code: 'PHASE 2', title: '飲み会の要項決定（店舗）', actor: 'AI ＋ 幹事', owner: '山川', type: 'ha', url: 'phase2.html' },
+  { id: 3, code: 'PHASE 3', title: '事前案内＆タスク分散', actor: 'AI ＋ 幹事', owner: '山川', type: 'ha', url: 'phase3.html' },
   { id: 4, code: 'PHASE 4', title: 'リマインド＆傾斜確定', actor: '幹事（人間）➔ AI', owner: '細谷', type: 'ha', url: 'phase4.html' },
   { id: 5, code: 'PHASE 5', title: '当日進行（席配置・席替え）', actor: 'AI ＋ 全員', owner: '末岐', type: 'ha', url: 'phase5.html' },
   { id: 6, code: 'PHASE 6', title: '会計・精算・完了', actor: '幹事 ＋ AI', owner: '末岐', type: 'ha', url: 'phase6.html' }
 ];
 
-const SHOPS = [
-  { id: 's1', name: '個室ダイニング 焔（ほむら） 新宿店', price: 5000, info: '完全個室16名まで・甲殻類NG個別対応可・駅徒歩3分', score: 'AI最有力（希望一致92%）' },
-  { id: 's2', name: '炭火焼鳥 とり源 新宿西口店', price: 4500, info: '半個室・2.5時間飲み放題付き・駅徒歩2分', score: 'コスパ枠' },
-  { id: 's3', name: '和食バル しずく 新宿南口店', price: 5500, info: '日本酒20種飲み放題・落ち着いた雰囲気', score: 'お酒重視枠' }
+const INITIAL_SHOPS = [
+  { id: 's1', name: '個室ダイニング 焔（ほむら） 新宿店', price: 5000, info: '完全個室16名まで・甲殻類コース除外済み・駅徒歩3分', reason: '佐藤さんの「甲殻類NG」と高橋さんの「辛いもの苦手」を考慮し、個別メニュー対応可能な和食個室を選定', score: 'AI最有力（希望一致92%）', isManual: false },
+  { id: 's2', name: '炭火焼鳥 とり源 新宿西口店', price: 4500, info: '半個室・2.5時間飲み放題付き・駅徒歩2分', reason: '全員のNG食材（甲殻類・激辛）を含まない串焼きコース中心のコスパ枠', score: 'コスパ枠', isManual: false },
+  { id: 's3', name: '和食バル しずく 新宿南口店', price: 5500, info: '日本酒20種飲み放題・落ち着いた雰囲気', reason: '日本酒好きメンバーの「ひとこと」にマッチ＆海鮮個別差し替え対応可', score: 'お酒重視枠', isManual: false }
 ];
 
 const TOPICS = [
@@ -169,13 +176,23 @@ const TOPICS = [
 ];
 
 function createInitialState(defaultPhase = 0) {
-  return {
+  const st = {
     phase: defaultPhase,
     pane: (defaultPhase === 1) ? 'dm' : 'chan',
     viewUser: 'sato',
     initiator: 'tanaka',
     organizer: 'suzuki',
-    raceDone: false,
+    raceDone: (defaultPhase >= 2),
+    taskAssignMode: 'auto', // 'auto' | 'manual'
+    shops: JSON.parse(JSON.stringify(INITIAL_SHOPS)),
+    taskPool: [
+      { id: 't_reserve', label: 'お店予約連絡', active: true },
+      { id: 't_toast', label: '乾杯の挨拶', active: true },
+      { id: 't_photo', label: '写真・記録係', active: false },
+      { id: 't_after', label: '二次会リサーチ', active: false },
+      { id: 't_guide', label: '集合・道案内', active: false },
+      { id: 't_bill', label: '会計サポート', active: false }
+    ],
     event: {
       title: '制作10課・GDチーム2 決起会',
       headcount: '6〜10名',
@@ -191,9 +208,9 @@ function createInitialState(defaultPhase = 0) {
     members: [
       { id: 'tanaka', name: '田中（発起人・部長）', role: 'manager', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: 'みんなで楽しく盛り上がりましょう！', quest: '乾杯の挨拶', paid: true },
       { id: 'sato', name: '佐藤', role: 'member', answered: (defaultPhase > 1), dateChoice: '12/11(金)', ng: '甲殻類NG', comment: '日本酒と焼き鳥が楽しみです！', quest: 'お店予約連絡', paid: false },
-      { id: 'suzuki', name: '鈴木', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '幹事レース受けて立ちます！', quest: 'メイン幹事', paid: true },
-      { id: 'takahashi', name: '高橋', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '辛いもの苦手', comment: '席替え機能楽しみにしてます！', quest: '写真・記録係', paid: false },
-      { id: 'ito', name: '伊藤', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '二次会も行けます！', quest: '二次会リサーチ', paid: true },
+      { id: 'suzuki', name: '鈴木', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '幹事レース受けて立ちます！', quest: 'メイン幹事（レース勝者）', paid: true },
+      { id: 'takahashi', name: '高橋', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '辛いもの苦手', comment: '席替え機能楽しみにしてます！', quest: '—（役割なし）', paid: false },
+      { id: 'ito', name: '伊藤', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '二次会も行けます！', quest: '—（役割なし）', paid: true },
       { id: 'yamamoto', name: '山本（主役）', role: 'guest', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '歓迎会ありがとうございます！', quest: '主役（楽しむ係）', paid: true }
     ],
     chanMsgs: [
@@ -206,6 +223,42 @@ function createInitialState(defaultPhase = 0) {
     },
     tableSeed: 0
   };
+  recalcQuests(st);
+  return st;
+}
+
+function recalcQuests(stateObj) {
+  const target = stateObj || S;
+  const activeTasks = target.taskPool.filter(t => t.active).map(t => t.label);
+  if (target.taskAssignMode === 'manual') {
+    target.members.forEach(m => {
+      if (m.id === target.organizer) {
+        m.quest = 'メイン幹事（レース勝者）';
+      } else if (m.role === 'guest') {
+        m.quest = '主役（楽しむ係）';
+      } else {
+        if (m.quest !== '—（役割なし）' && !activeTasks.includes(m.quest)) {
+          m.quest = '—（役割なし）';
+        }
+      }
+    });
+    return;
+  }
+  let taskIdx = 0;
+  target.members.forEach(m => {
+    if (m.id === target.organizer) {
+      m.quest = 'メイン幹事（レース勝者）';
+    } else if (m.role === 'guest') {
+      m.quest = '主役（楽しむ係）';
+    } else {
+      if (taskIdx < activeTasks.length) {
+        m.quest = activeTasks[taskIdx];
+        taskIdx++;
+      } else {
+        m.quest = '—（役割なし）';
+      }
+    }
+  });
 }
 
 function calcFee(m) {
@@ -314,24 +367,57 @@ function renderStepper() {
 function renderLeftPanel() {
   
         const orgName = S.members.find(x => x.id === S.organizer)?.name || '鈴木';
+        const activeTasks = S.taskPool.filter(t => t.active);
+        const isManual = S.taskAssignMode === 'manual';
         return `<div class="now test-card">
-          <div class="tag-row"><span class="tag ai">PHASE 3｜AI自動通知</span><span class="owner-pill">担当：${PHASES[3].owner}</span></div>
-          <h2>AIが案内文と役割分担を自動配信しました</h2>
-          <p class="lead">メイン幹事（${orgName}）の負担を減らすため、当日の役割クエストを参加者全員に自動割り振りしてSlackに通知済みです。</p>
+          <div class="tag-row"><span class="tag ai">PHASE 3｜AI ＋ 幹事</span><span class="owner-pill">担当：${PHASES[3].owner}</span></div>
+          <h2>事前案内 ＆ タスク分散（自動／手動切替）</h2>
+          <p class="lead">割り当てる役割項目をON/OFF選択し、右上のトグルで「🤖 AI自動割り当て」と「✋ 幹事の手動割り当て」を切り替えられます。</p>
+
           <div class="ai-panel">
-            <div class="ai-panel-hd">🎲 自動生成された「タスク分散クエスト」</div>
+            <div class="ai-panel-hd"><span>🎛️ 1. 今回割り当てるタスク項目を選択（現在 ${activeTasks.length}個ON）</span></div>
+            <div class="chips" style="margin-bottom:8px">
+              ${S.taskPool.map((t, idx) => `<button class="chip ${t.active ? 'on' : ''}" onclick="actionToggleTask(${idx})">${t.active ? '✓ ' : '＋ '}${t.label}</button>`).join('')}
+            </div>
+            <div style="display:flex;gap:8px;margin-top:6px">
+              <input type="text" id="custom_task_name" placeholder="オリジナル役割を追加（例：景品買い出し）">
+              <button class="secondary" style="margin-top:0;width:130px;white-space:nowrap" onclick="actionAddCustomTask()">＋ 項目追加</button>
+            </div>
+          </div>
+
+          <div class="ai-panel">
+            <div class="ai-panel-hd">
+              <span>🎲 2. 役割割り当て（メイン幹事：${orgName}）</span>
+              <div class="toggle-wrap">
+                <button class="toggle-btn ${!isManual ? 'active' : ''}" onclick="actionSetTaskMode('auto')">🤖 AI自動割り当て</button>
+                <button class="toggle-btn ${isManual ? 'active' : ''}" onclick="actionSetTaskMode('manual')">✋ 手動割り当て</button>
+              </div>
+            </div>
             <table>
-              <thead><tr><th>担当者</th><th>割り当てクエスト</th><th>通知ステータス</th></tr></thead>
+              <thead><tr><th>担当者</th><th>割り当てクエスト</th><th>ステータス</th></tr></thead>
               <tbody>
-                ${S.members.map(m => `<tr>
-                  <td>${AV[m.id]||'🙂'} <b>${m.name}</b></td>
-                  <td><span class="badge b">${m.quest}</span></td>
-                  <td class="mut">✓ Slack送信済み</td>
-                </tr>`).join('')}
+                ${S.members.map((m, mIdx) => {
+                  const isFixed = (m.id === S.organizer || m.role === 'guest');
+                  const isNone = m.quest.startsWith('—');
+                  let questCell = '';
+                  if (isManual && !isFixed) {
+                    questCell = `<select style="padding:4px 8px;font-size:12.5px" onchange="actionChangeMemberQuest(${mIdx}, this.value)">
+                      <option value="—（役割なし）" ${m.quest==='—（役割なし）'?'selected':''}>—（役割なし）</option>
+                      ${activeTasks.map(t => `<option value="${t.label}" ${m.quest===t.label?'selected':''}>${t.label}</option>`).join('')}
+                    </select>`;
+                  } else {
+                    questCell = isNone ? `<span class="mut">${m.quest}</span>` : `<span class="badge b">${m.quest}</span>`;
+                  }
+                  return `<tr>
+                    <td>${AV[m.id]||'🙂'} <b>${m.name}</b></td>
+                    <td>${questCell}</td>
+                    <td class="mut">${isNone ? '対象外' : '✓ 割り当て対象'}</td>
+                  </tr>`;
+                }).join('')}
               </tbody>
             </table>
           </div>
-          <button class="primary" onclick="actionToPhase4()">PHASE 4（幹事の傾斜設定・リマインド）へ進む ➔</button>
+          <button class="primary" onclick="actionToPhase4()">この役割分担をSlack配信 ➔ PHASE 4（傾斜設定・リマインド）へ ➔</button>
         </div>`;
         
 }
@@ -364,36 +450,99 @@ function actionSubmitMemberAnswer(uid) {
   render();
 }
 
-function actionToPhase2() {
-  S.members.forEach(m => m.answered = true);
-  nextStep(2);
-}
-
 function actionRunRace() {
   const cands = S.members.filter(m => m.role !== 'guest');
   const pick = cands[Math.floor(Math.random() * cands.length)];
   S.organizer = pick.id;
   S.raceDone = true;
-  S.members.forEach(m => {
-    if (m.id === pick.id) m.quest = 'メイン幹事（レース勝者）';
-    else if (m.quest === 'メイン幹事') m.quest = '会場サポート';
+  recalcQuests(S);
+  S.chanMsgs.push({
+    from: '交流ナビ BOT', time: '11:30',
+    text: '🏁 【幹事選出レース結果】今回のメイン幹事（お店決定権）は「' + pick.name + '」さんに決定しました！'
   });
   render();
 }
 
-function actionToPhase3() {
+function actionToPhase2() {
+  S.members.forEach(m => m.answered = true);
   if (!S.raceDone) actionRunRace();
-  const shop = SHOPS.find(s => s.id === S.event.selectedShop) || SHOPS[0];
-  const org = S.members.find(x => x.id === S.organizer)?.name || '鈴木';
-  const questLines = S.members.map(m => '・' + m.name + '：【' + m.quest + '】').join('\n');
+  nextStep(2);
+}
+
+function actionAddManualShop() {
+  const nameInp = document.getElementById('manual_shop_name');
+  const priceInp = document.getElementById('manual_shop_price');
+  const infoInp = document.getElementById('manual_shop_info');
+  const name = nameInp.value.trim();
+  if (!name) {
+    alert('追加する店名を入力してください');
+    return;
+  }
+  const rawPrice = parseInt(priceInp.value, 10);
+  const price = (!isNaN(rawPrice) && rawPrice >= 0) ? Math.round(rawPrice / 500) * 500 : 4500;
+  const info = infoInp.value.trim() || '幹事・メンバーによる手動追加候補';
+  const newId = 'manual_' + Date.now();
+  S.shops.push({
+    id: newId,
+    name: name,
+    price: price,
+    info: info,
+    reason: 'メンバーの推薦・手動追加により候補リストへ登録',
+    score: '手動追加枠',
+    isManual: true
+  });
+  S.event.selectedShop = newId;
+  render();
+}
+
+function actionToPhase3() {
+  recalcQuests(S);
+  const shop = S.shops.find(s => s.id === S.event.selectedShop) || S.shops[0];
   S.chanMsgs.push({
-    from: '交流ナビ BOT', time: '12:00',
-    text: '🎊 【要項確定 ＆ タスク分散クエスト発表】\n📅 日時：' + S.event.decidedDate + '\n🏮 お店：' + shop.name + '（' + shop.price.toLocaleString() + '円）\n👑 メイン幹事：' + org + '\n\n🎲 役割分担クエスト：\n' + questLines + '\n※キャンセル規定：3日前20%・前日50%・当日100%'
+    from: '交流ナビ BOT', time: '11:50',
+    text: '🏮 【開催店舗決定】「' + shop.name + '」（予算：' + shop.price.toLocaleString() + '円）に決定しました！\n続いて今回の役割分担（タスク分散）を設定・配信します。'
   });
   nextStep(3);
 }
 
+function actionSetTaskMode(mode) {
+  S.taskAssignMode = mode;
+  recalcQuests(S);
+  render();
+}
+
+function actionChangeMemberQuest(memberIdx, newQuest) {
+  S.members[memberIdx].quest = newQuest;
+  render();
+}
+
+function actionToggleTask(idx) {
+  S.taskPool[idx].active = !S.taskPool[idx].active;
+  recalcQuests(S);
+  render();
+}
+
+function actionAddCustomTask() {
+  const inp = document.getElementById('custom_task_name');
+  const label = inp.value.trim();
+  if (!label) return;
+  S.taskPool.push({ id: 't_custom_' + Date.now(), label: label, active: true });
+  recalcQuests(S);
+  inp.value = '';
+  render();
+}
+
 function actionToPhase4() {
+  recalcQuests(S);
+  const shop = S.shops.find(s => s.id === S.event.selectedShop) || S.shops[0];
+  const org = S.members.find(x => x.id === S.organizer)?.name || '鈴木';
+  const assignedList = S.members.filter(m => !m.quest.startsWith('—'));
+  const questLines = assignedList.map(m => '・' + m.name + '：【' + m.quest + '】').join('\n');
+  const modeLabel = S.taskAssignMode === 'manual' ? '手動割り当て' : 'AI自動割り当て';
+  S.chanMsgs.push({
+    from: '交流ナビ BOT', time: '12:00',
+    text: '🎊 【事前案内 ＆ 役割分担発表】\n📅 日時：' + S.event.decidedDate + '\n🏮 お店：' + shop.name + '（' + shop.price.toLocaleString() + '円）\n👑 メイン幹事：' + org + '\n\n🎲 今回の役割分担（' + modeLabel + '）：\n' + questLines + '\n※キャンセル規定：3日前20%・前日50%・当日100%'
+  });
   nextStep(4);
 }
 
@@ -404,7 +553,7 @@ function actionAddExtra() {
   const id = 'ext_' + Date.now();
   S.members.push({
     id, name: name + '（追加）', role: 'member', answered: true,
-    dateChoice: '12/11(金)', ng: '特になし', comment: '急遽参加します！', quest: '自由参加枠', paid: false
+    dateChoice: '12/11(金)', ng: '特になし', comment: '急遽参加します！', quest: '—（役割なし）', paid: false
   });
   S.dmMsgs[id] = [];
   inp.value = '';
@@ -450,7 +599,7 @@ function actionFinishAll() {
   const org = S.members.find(x => x.id === S.organizer)?.name || '鈴木';
   S.chanMsgs.push({
     from: '交流ナビ BOT', time: '翌日 10:00',
-    text: '💐 「' + S.event.title + '」の全精算が完了しました！今回のメイン幹事 ' + org + ' さん、そして役割クエストを担当した皆さんお疲れさまでした！'
+    text: '💐 「' + S.event.title + '」の全精算が完了しました！今回のメイン幹事 ' + org + ' さん、そして役割を担当した皆さんお疲れさまでした！'
   });
   S.pane = 'chan';
   render();
@@ -481,8 +630,8 @@ function render() {
       <div class="testin">
         <b style="color:#92400E">🧪 テスト作業ナビ（担当：山川）：</b>
         <a class="tb" href="index.html">🏢 統合版（index.html）へ戻る</a>
-        ${3 > 0 ? `<a class="tb" href="phase${3-1}.html">◀ 前のフェーズ（phase${3-1}.html｜担当：${PHASES[3-1].owner}）</a>` : ''}
-        ${3 < 6 ? `<a class="tb" href="phase${3+1}.html">次のフェーズ（phase${3+1}.html｜担当：${PHASES[3+1].owner}）▶</a>` : ''}
+        <a class="tb" href="phase2.html">◀ 前のフェーズ（phase2.html｜担当：${PHASES[3-1].owner}）</a>
+        <a class="tb" href="phase4.html">次のフェーズ（phase4.html｜担当：${PHASES[3+1].owner}）▶</a>
         <button class="tb" style="margin-left:auto" onclick="S=createInitialState(3);render()">🔄 このフェーズをリセット</button>
       </div>
     </div>
