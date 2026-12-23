@@ -7,7 +7,7 @@
 <style>
 :root{
   --c:#1F4E79;--c2:#2E75B6;--ok:#2E7D32;--warn:#C62828;--sub:#6B7280;--line:#E2E6EC;--bg:#F3F5F8;
-  --slack:#4A154B;--human:#D81B60;--ai:#5E35B1;
+  --slack:#4A154B;--human:#D81B60;--ai:#5E35B1;--amber:#D97706;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;background:var(--bg);color:#1F2937;font-size:14px;line-height:1.55}
@@ -40,7 +40,7 @@ body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;bac
 .step-arrow{color:#9CA3AF;font-weight:bold;font-size:14px}
 
 /* 2カラムメイン */
-.wrap{display:grid;grid-template-columns:minmax(380px,1.05fr) minmax(380px,0.95fr);gap:20px;padding:18px 20px;max-width:1280px;margin:0 auto;align-items:start}
+.wrap{display:grid;grid-template-columns:minmax(380px,1.08fr) minmax(380px,0.92fr);gap:20px;padding:18px 20px;max-width:1280px;margin:0 auto;align-items:start}
 @media(max-width:940px){.wrap{grid-template-columns:1fr}}
 .colttl{font-size:12px;color:var(--sub);margin:0 0 6px;font-weight:bold;display:flex;align-items:center;justify-content:space-between}
 .mut{color:var(--sub);font-size:12px}
@@ -62,52 +62,52 @@ body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;bac
 .primary.ai-btn{background:var(--ai)}
 .primary.ai-btn:hover{background:#4527A0}
 .primary:disabled{background:#B8C4D2;cursor:default}
-.secondary{display:block;width:100%;background:#fff;color:var(--c2);border:1px solid var(--c2);border-radius:10px;padding:9px;font-size:13.5px;font-weight:bold;cursor:pointer;margin-top:8px;font-family:inherit;text-align:center;text-decoration:none}
+.secondary{display:block;width:100%;background:#fff;color:var(--c2);border:1px solid var(--c2);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:bold;cursor:pointer;margin-top:8px;font-family:inherit;text-align:center;text-decoration:none}
 .secondary:hover{background:#F0F7FF}
+.secondary.sm{padding:5px 10px;font-size:12px;margin-top:0;width:auto;display:inline-block}
 .secondary:disabled{color:#9CA3AF;border-color:#CBD5E1;cursor:default}
 
-.f{display:block;font-weight:bold;font-size:13px;margin:12px 0 4px;color:#1F2937}
-input[type=text],input[type=number],select,textarea{width:100%;border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;font-size:13.5px;font-family:inherit;background:#fff}
+.f{display:block;font-weight:bold;font-size:12.5px;margin:10px 0 4px;color:#1F2937}
+input[type=text],input[type=number],select,textarea{width:100%;border:1px solid #CBD5E1;border-radius:8px;padding:7px 10px;font-size:13.5px;font-family:inherit;background:#fff}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:560px){.grid2,.grid3{grid-template-columns:1fr}}
+
+.sec-box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#F8FAFC}
+.sec-title{font-size:13px;font-weight:bold;color:var(--c);margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.mode-btn{border:1.5px solid #CBD5E1;background:#fff;border-radius:9px;padding:8px 10px;font-size:12.5px;font-weight:bold;cursor:pointer;text-align:left;transition:all .15s;font-family:inherit}
+.mode-btn .subtxt{display:block;font-weight:normal;font-size:11px;color:#6B7280;margin-top:2px}
+.mode-btn.on{border-color:var(--c2);background:#EFF6FF;color:var(--c)}
+
+.tier-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.tier-btn{border:1.5px solid #CBD5E1;background:#fff;border-radius:8px;padding:7px 6px;font-size:12px;font-weight:bold;cursor:pointer;text-align:center;font-family:inherit}
+.tier-btn .subtxt{display:block;font-weight:normal;font-size:10.5px;color:#6B7280;margin-top:2px}
+.tier-btn.on{border-color:var(--ai);background:#F5F3FF;color:var(--ai)}
 
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid #CBD5E1;background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer;font-size:12.5px;font-family:inherit}
 .chip.on{background:#E3EEF9;border-color:var(--c2);color:var(--c);font-weight:bold}
 .chip.sm{padding:3px 10px;font-size:12px}
 
-.info{background:#F0F7FF;border:1px solid #BFDBFE;border-radius:8px;padding:9px 12px;font-size:13px;margin:10px 0;color:#1E3A8A}
-.okbox{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:8px;padding:9px 12px;font-size:13px;margin:10px 0;color:#065F46}
-.ai-panel{background:#F5F3FF;border:1.5px solid #DDD6FE;border-radius:10px;padding:12px 14px;margin:10px 0}
-.ai-panel-hd{font-weight:bold;color:var(--ai);font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.info{background:#F0F7FF;border:1px solid #BFDBFE;border-radius:8px;padding:9px 12px;font-size:12.5px;margin:8px 0;color:#1E3A8A}
+.okbox{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:8px;padding:9px 12px;font-size:12.5px;margin:8px 0;color:#065F46}
+.warnbox{background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:9px 12px;font-size:12.5px;margin:8px 0;color:#92400E}
 
-.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer;background:#fff}
-.opt.best{border-color:var(--c2);background:#F0F7FF}
-.opt input{width:auto}
-.opt .r{margin-left:auto;font-weight:bold}
-.badge{font-size:11px;padding:1px 7px;border-radius:9px;background:#FEF3C7;color:#92400E;margin-left:6px}
-.badge.g{background:#DCFCE7;color:#166534}.badge.b{background:#DBEAFE;color:#1E40AF}.badge.p{background:#EDE9FE;color:#5B21B6}
+.badge{font-size:11px;padding:1px 7px;border-radius:9px;background:#FEF3C7;color:#92400E;margin-left:4px}
+.badge.g{background:#DCFCE7;color:#166534}.badge.b{background:#DBEAFE;color:#1E40AF}.badge.p{background:#EDE9FE;color:#5B21B6}.badge.r{background:#FEE2E2;color:#991B1B}
 
-/* レース演出 */
-.race-box{background:#1E1B4B;color:#fff;border-radius:10px;padding:12px 14px;margin:10px 0}
-.r-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12.5px}
-.r-nm{width:84px;font-weight:bold;white-space:nowrap}
-.r-track{flex:1;background:rgba(255,255,255,.15);height:16px;border-radius:8px;overflow:hidden;position:relative}
-.r-bar{height:100%;background:linear-gradient(90deg,#38BDF8,#FACC15);width:12%;transition:width .7s cubic-bezier(.22,1,.36,1)}
-
-/* 席配置＆ドット絵カード */
-.tbl-card{border:1px solid #CBD5E1;border-radius:10px;padding:10px 12px;margin:8px 0;background:#F8FAFC}
-.tbl-hd{font-weight:bold;color:var(--c);display:flex;justify-content:space-between;margin-bottom:4px}
-.topic-tip{background:#FFFBEB;border-left:3px solid #F59E0B;padding:5px 8px;font-size:12px;margin:6px 0;color:#78350F}
-.m-chips{display:flex;flex-wrap:wrap;gap:5px}
-.m-pill{background:#fff;border:1px solid #CBD5E1;border-radius:14px;padding:2px 9px;font-size:12px;display:inline-flex;align-items:center;gap:4px}
-
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
-td,th{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left}
-th{color:var(--sub);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;background:#fff;border-radius:8px;overflow:hidden}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--sub);font-size:11.5px;background:#F1F5F9}
+.manual-inp{width:92px !important;padding:4px 6px !important;font-size:12.5px !important;text-align:right;font-weight:bold}
+.toggle-row{display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;margin:4px 0}
+.toggle-row input{width:auto;cursor:pointer}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media(max-width:560px){.btn-row{grid-template-columns:1fr}}
 
 /* 右：Slack画面 */
-.slack{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:145px 1fr;height:660px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.slack{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:145px 1fr;height:760px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
 .sside{background:var(--slack);color:#E9D8EA;padding:12px 0;font-size:13px}
 .sside .ws{color:#fff;font-weight:bold;padding:0 14px 10px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:8px}
 .sside .it{padding:6px 14px;cursor:pointer;display:flex;align-items:center;font-size:12.5px}
@@ -124,10 +124,17 @@ th{color:var(--sub);font-size:12px}
 .av{width:34px;height:34px;border-radius:7px;background:var(--c2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
 .mh{font-size:12.5px}.mh b{margin-right:6px}
 .mh .appb{font-size:10px;background:#E5E7EB;border-radius:3px;padding:1px 5px;margin-right:6px;color:#374151}
-.mt{font-size:13.5px;white-space:pre-wrap;word-break:break-word;margin-top:2px}
+.mt{font-size:13px;white-space:pre-wrap;word-break:break-word;margin-top:2px}
 .blk{white-space:normal;border-left:4px solid var(--c2);padding:8px 10px;margin-top:6px;background:#F8FAFC;border-radius:0 6px 6px 0}
-.sb{border:1px solid #BBB;background:#fff;border-radius:6px;padding:4px 11px;font-size:12.5px;cursor:pointer;margin:3px 4px 3px 0;font-weight:bold;font-family:inherit}
+.shiori{white-space:normal;background:linear-gradient(135deg,#FFFDF5 0%,#EFF6FF 100%);border:2px solid #93C5FD;border-radius:10px;padding:12px;margin-top:6px;font-size:12.5px}
+.shiori-hd{font-weight:bold;font-size:14px;color:var(--c);border-bottom:1px dashed #93C5FD;padding-bottom:6px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.shiori-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.shiori-item{background:#fff;border:1px solid #DBEAFE;border-radius:6px;padding:6px 8px}
+.shiori-lbl{font-size:10.5px;color:#6B7280;font-weight:bold}
+.map-card{white-space:normal;background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:10px;padding:10px 12px;margin-top:6px;font-size:12.5px}
+.sb{border:1px solid #BBB;background:#fff;border-radius:6px;padding:4px 11px;font-size:12px;cursor:pointer;margin:3px 4px 3px 0;font-weight:bold;font-family:inherit}
 .sb.p{background:#007A5A;border-color:#007A5A;color:#fff}
+.sb.ai{background:var(--ai);border-color:var(--ai);color:#fff}
 .sb.on{background:#1264A3;border-color:#1264A3;color:#fff}
 .done{color:#007A5A;font-weight:bold;font-size:12.5px}
 
@@ -157,135 +164,162 @@ const PHASES = [
 ];
 
 const SHOPS = [
-  { id: 's1', name: '個室ダイニング 焔（ほむら） 新宿店', price: 5000, info: '完全個室16名まで・甲殻類NG個別対応可・駅徒歩3分', score: 'AI最有力（希望一致92%）' },
-  { id: 's2', name: '炭火焼鳥 とり源 新宿西口店', price: 4500, info: '半個室・2.5時間飲み放題付き・駅徒歩2分', score: 'コスパ枠' },
-  { id: 's3', name: '和食バル しずく 新宿南口店', price: 5500, info: '日本酒20種飲み放題・落ち着いた雰囲気', score: 'お酒重視枠' }
+  {
+    id: 's1',
+    name: '個室ダイニング 焔（ほむら） 新宿店',
+    price: 5000,
+    info: '完全個室16名まで・甲殻類NG個別対応可・駅徒歩3分',
+    score: 'AI最有力（希望一致92%）',
+    address: '東京都新宿区西新宿1-12-3 焔ビル 5F',
+    phone: '03-1234-5678',
+    access: '新宿駅 西口より徒歩3分（地下道B15出口すぐ）',
+    landmark: '1Fに青い看板のカフェがあるビルの5Fです。エレベーターで直接お上がりください。'
+  },
+  {
+    id: 's2',
+    name: '炭火焼鳥 とり源 新宿西口店',
+    price: 4500,
+    info: '半個室・2.5時間飲み放題付き・駅徒歩2分',
+    score: 'コスパ枠',
+    address: '東京都新宿区西新宿1-8-10 とり源ビル 3F',
+    phone: '03-2345-6789',
+    access: '新宿駅 西口より徒歩2分',
+    landmark: '大きな赤提灯と「炭火焼鳥」の木製看板が目印です。'
+  },
+  {
+    id: 's3',
+    name: '和食バル しずく 新宿南口店',
+    price: 5500,
+    info: '日本酒20種飲み放題・落ち着いた雰囲気',
+    score: 'お酒重視枠',
+    address: '東京都新宿区新宿4-2-5 しずくB1F',
+    phone: '03-3456-7890',
+    access: '新宿駅 南口より徒歩4分',
+    landmark: '黒い石造りの階段を下りた地下1階です。'
+  }
 ];
 
-const TOPICS = [
-  { theme: '🎮 最近ハマっているゲーム・エンタメ', q: '最近一番時間を溶かしたゲームや作品は？' },
-  { theme: '🍶 おすすめのお店・おつまみトーク', q: '絶対に外さないお気に入りのお店やコンビニ飯は？' },
-  { theme: '🚀 AI活用＆チーム制作の裏話', q: '今回の開発・業務で一番「助かった！」と思った工夫は？' }
-];
-
-function createInitialState(defaultPhase = 0) {
+function createInitialState(defaultPhase = 4) {
   return {
     phase: defaultPhase,
-    pane: (defaultPhase === 1) ? 'dm' : 'chan',
+    pane: 'chan',
     viewUser: 'sato',
     initiator: 'tanaka',
     organizer: 'suzuki',
-    raceDone: false,
+    reminded: false,
+    oneHourSent: false,
     event: {
       title: '制作10課・GDチーム2 決起会',
       headcount: '6〜10名',
-      dates: ['12/11(金) 19:30〜', '12/18(金) 19:30〜', '12/22(火) 19:00〜'],
       area: '新宿駅周辺（個室居酒屋）',
       scope: '#gd-team2-飲み会連絡',
-      decideMethod: 'race',
       decidedDate: '12/11(金) 19:30〜',
       selectedShop: 's1',
+      // 付箋反映：コース/単品分岐
+      planType: 'course', // 'course' | 'alacarte'
+      // 付箋反映：傾斜モード（auto / even / manual）
+      feeMode: 'auto', // 'auto' | 'even' | 'manual'
       totalBill: 30000,
-      managerPlus: 2000
+      managerPlus: 2000,
+      nonDrinkDiscount: 500,
+      // 付箋反映：PayPayリンク自動添付
+      paypayEnabled: true,
+      paypayUrl: 'https://pay.paypay.ne.jp/demo-hosoya-1211',
+      // 付箋反映：開催1時間前リマインド
+      autoOneHourRemind: true,
+      // 付箋反映：旅のしおり風・最終案内カード
+      sendShioriCard: true,
+      // 付箋反映：クエスト別個別通知
+      sendQuestDm: true,
+      // 補足メモ
+      noteForAll: 'アレルギー食材（甲殻類・辛味）はお店に連絡済みです！'
     },
     members: [
-      { id: 'tanaka', name: '田中（発起人・部長）', role: 'manager', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: 'みんなで楽しく盛り上がりましょう！', quest: '乾杯の挨拶', paid: true },
-      { id: 'sato', name: '佐藤', role: 'member', answered: (defaultPhase > 1), dateChoice: '12/11(金)', ng: '甲殻類NG', comment: '日本酒と焼き鳥が楽しみです！', quest: 'お店予約連絡', paid: false },
-      { id: 'suzuki', name: '鈴木', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '幹事レース受けて立ちます！', quest: 'メイン幹事', paid: true },
-      { id: 'takahashi', name: '高橋', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '辛いもの苦手', comment: '席替え機能楽しみにしてます！', quest: '写真・記録係', paid: false },
-      { id: 'ito', name: '伊藤', role: 'member', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '二次会も行けます！', quest: '二次会リサーチ', paid: true },
-      { id: 'yamamoto', name: '山本（主役）', role: 'guest', answered: true, dateChoice: '12/11(金)', ng: '特になし', comment: '歓迎会ありがとうございます！', quest: '主役（楽しむ係）', paid: true }
+      { id: 'tanaka', name: '田中（発起人・部長）', role: 'manager', tenure: '部長', drinker: true, answered: true, ng: '特になし', quest: '乾杯の挨拶', manualFee: 7000, paid: true },
+      { id: 'sato', name: '佐藤', role: 'member', tenure: '5年目', drinker: true, answered: true, ng: '甲殻類NG', quest: 'お店予約連絡', manualFee: 6000, paid: false },
+      { id: 'suzuki', name: '鈴木', role: 'member', tenure: '3年目', drinker: true, answered: true, ng: '特になし', quest: 'メイン幹事', manualFee: 5500, paid: true },
+      { id: 'takahashi', name: '高橋', role: 'member', tenure: '2年目', drinker: false, answered: true, ng: '辛いもの苦手', quest: '写真・記録係', manualFee: 5000, paid: false },
+      { id: 'ito', name: '伊藤', role: 'member', tenure: '1年目', drinker: true, answered: true, ng: '特になし', quest: '二次会リサーチ', manualFee: 5500, paid: true },
+      { id: 'yamamoto', name: '山本（主役・歓迎）', role: 'guest', tenure: '主役', drinker: true, answered: true, ng: '特になし', quest: '主役（楽しむ係）', manualFee: 0, paid: true }
     ],
     chanMsgs: [
-      { from: '交流ナビ BOT', time: '10:00', text: '👋 チャンネルが準備されました。飲み会の進行に合わせて通知が届きます。' }
+      { from: '交流ナビ BOT', time: '10:00', text: '👋 PHASE 3までの要項決定と役割クエストの案内が完了しました。' }
     ],
     dmMsgs: {
-      tanaka: [{ from: '交流ナビ BOT', time: '10:00', text: '発起人さん、初期設定が完了すると参加者へ自動募集が飛びます。' }],
-      sato: [{ from: '交流ナビ BOT', time: '10:01', text: '【制作10課・GDチーム2 決起会】日程とNG食材・ひとことを入力してください。' }],
-      suzuki: [], takahashi: [], ito: [], yamamoto: []
+      tanaka: [], sato: [], suzuki: [], takahashi: [], ito: [], yamamoto: []
     },
     tableSeed: 0
   };
 }
 
-function calcFee(m) {
-  if (m.role === 'guest') return 0;
-  const payers = S.members.filter(x => x.role !== 'guest');
-  const managers = S.members.filter(x => x.role === 'manager').length;
-  if (!payers.length) return 0;
-  const base = Math.round((S.event.totalBill - managers * S.event.managerPlus) / payers.length / 100) * 100;
-  return m.role === 'manager' ? base + S.event.managerPlus : base;
+let S = createInitialState(4);
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function renderRightSlack() {
+function getSelectedShop() {
+  return SHOPS.find(s => s.id === S.event.selectedShop) || SHOPS[0];
+}
+
+// 付箋反映：コース/単品・傾斜パターン（AI自動 / 均等割り / 手動）に対応した会費計算
+function calcFee(m) {
   const e = S.event;
-  const u = S.members.find(m => m.id === S.viewUser) || S.members[1];
-  const dms = S.dmMsgs[u.id] || [];
-  const needAction = (S.phase === 1 && !u.answered) || (S.phase >= 4 && calcFee(u) > 0 && !u.paid);
+  if (e.planType === 'alacarte') return 0; // 単品の場合は事前会費なし（スキップ）
+  if (m.role === 'guest') return 0; // 主役・送別/誕生日対象は0円
+  if (e.feeMode === 'manual') return Math.max(0, Number(m.manualFee) || 0);
 
-  let bodyHtml = '';
-  if (S.pane === 'chan') {
-    bodyHtml = S.chanMsgs.map(m => `<div class="msg">
-      <div class="av">🤖</div>
-      <div style="flex:1;min-width:0">
-        <div class="mh"><b>${m.from}</b><span class="appb">アプリ</span><span class="mut">${m.time}</span></div>
-        <div class="mt">${m.text}</div>
-      </div>
-    </div>`).join('');
-  } else {
-    bodyHtml = dms.map(m => `<div class="msg">
-      <div class="av">🤖</div>
-      <div style="flex:1;min-width:0">
-        <div class="mh"><b>${m.from}</b><span class="appb">アプリ</span><span class="mut">${m.time}</span></div>
-        <div class="mt">${m.text}</div>
-      </div>
-    </div>`).join('');
+  const payers = S.members.filter(x => x.role !== 'guest');
+  if (!payers.length) return 0;
 
-    if (S.phase === 1) {
-      bodyHtml += `<div class="blk">
-        <b>📝 【${e.title}】参加条件アンケート（${u.name}さん用）</b><br>
-        ${u.answered
-          ? `<span class="done">✓ 回答済み（希望：${u.dateChoice}／NG：${u.ng}）</span>`
-          : `<div style="margin-top:6px">
-              <button class="sb p" onclick="actionSubmitMemberAnswer('${u.id}')">12/11(金) ○ 参加で回答する</button>
-              <button class="sb" onclick="actionSubmitMemberAnswer('${u.id}')">△ 調整中で回答する</button>
-            </div>`}
-      </div>`;
-    }
-    if (S.phase >= 4 && calcFee(u) > 0) {
-      bodyHtml += `<div class="blk">
-        <b>💴 会費のお支払い案内：${calcFee(u).toLocaleString()}円</b><br>
-        ${u.paid
-          ? `<span class="done">✓ 支払い完了報告済み</span>`
-          : `<button class="sb p" onclick="actionPayFromSlack('${u.id}')">PayPayで支払った（報告する）</button>`}
-      </div>`;
-    }
+  if (e.feeMode === 'even') {
+    return Math.round(e.totalBill / payers.length / 100) * 100;
   }
 
-  return `<div class="slack">
-    <div class="sside">
-      <div class="ws">GDチーム2 Slack</div>
-      <div class="it ${S.pane==='chan'?'on':''}" onclick="S.pane='chan';render()">${e.scope}<span class="dot">${S.chanMsgs.length}</span></div>
-      <div class="it ${S.pane==='dm'?'on':''}" onclick="S.pane='dm';render()">🤖 交流ナビ BOT${needAction?'<span class="dot">!</span>':''}</div>
-      <div class="mut" style="color:#D1C4E9;padding:14px 12px 0;font-size:11px">右側はSlack上の見え方です。フェーズが進むとチャンネル通知や個別DMが自動で届きます。</div>
-    </div>
-    <div class="smain">
-      <div class="viewer">👤 <b>誰のSlack画面を見る？</b>（赤丸＝操作待ちあり）
-        <div class="chips">
-          ${S.members.map(m => {
-            const dot = (S.phase === 1 && !m.answered) || (S.phase >= 4 && calcFee(m) > 0 && !m.paid);
-            return `<button class="chip sm ${S.viewUser===m.id?'on':''}" onclick="S.viewUser='${m.id}';render()">${AV[m.id]||'🙂'} ${m.name.split('（')[0]}${dot?'<span class="pd"></span>':''}</button>`;
-          }).join('')}
-        </div>
-      </div>
-      <div class="shead">${S.pane === 'chan' ? e.scope : `🤖 交流ナビ BOT（${u.name}さんへのDM）`}</div>
-      <div class="sbody">${bodyHtml || '<div class="mut" style="text-align:center;padding:30px">メッセージはまだありません</div>'}</div>
-    </div>
-  </div>`;
+  // auto（年次・役職・飲酒有無）
+  const managers = payers.filter(x => x.role === 'manager').length;
+  const nonDrinkers = payers.filter(x => !x.drinker).length;
+  const adjustedTotal = e.totalBill - (managers * e.managerPlus) + (nonDrinkers * e.nonDrinkDiscount);
+  const base = Math.round(adjustedTotal / payers.length / 100) * 100;
+  let fee = base;
+  if (m.role === 'manager') fee += e.managerPlus;
+  if (!m.drinker) fee -= e.nonDrinkDiscount;
+  return Math.max(0, fee);
 }
 
-
-let S = createInitialState(4);
+// クエスト別の専用個別サポートメッセージ（付箋反映）
+function buildQuestSupportInfo(m) {
+  const shop = getSelectedShop();
+  if (m.quest.includes('乾杯')) {
+    return {
+      title: '🎤 乾杯担当さん専用サポート',
+      body: '緊張せず盛り上がるための「乾杯カンペ（フォーマル／爆笑／短め）」をワンタップで生成できます。',
+      btnLabel: '✨ カンペを生成する'
+    };
+  }
+  if (m.quest.includes('予約')) {
+    return {
+      title: '📞 予約・確認担当さん専用サポート',
+      body: `店舗：${shop.name}\n電話番号：${shop.phone}\n伝達事項：${S.members.filter(x=>x.ng && x.ng!=='特になし').map(x=>`${x.name.split('（')[0]}→${x.ng}`).join('、') || 'なし'}`,
+      btnLabel: '📋 予約確認テンプレを表示'
+    };
+  }
+  if (m.quest.includes('二次会')) {
+    return {
+      title: '🍸 二次会リサーチ担当さん専用サポート',
+      body: `「${shop.name}」から徒歩5分圏内の二次会候補（バー・カラオケ等）をAIがピックアップできます。`,
+      btnLabel: '🔍 近くの二次会候補を見る'
+    };
+  }
+  if (m.quest.includes('写真')) {
+    return {
+      title: '📸 写真・記録担当さん専用サポート',
+      body: '集合写真のベストタイミング（乾杯後すぐ）と、共有アルバム作成用リンクを準備しました。',
+      btnLabel: '📂 共有アルバム枠を用意'
+    };
+  }
+  return null;
+}
 
 function nextStep(p) {
   if (p >= 0 && p <= 6) {
@@ -312,137 +346,370 @@ function renderStepper() {
 }
 
 function renderLeftPanel() {
-  
-        const e = S.event;
-        return `<div class="now test-card">
-          <div class="tag-row"><span class="tag human">PHASE 4｜幹事 ➔ AI</span><span class="owner-pill">担当：${PHASES[4].owner}</span></div>
-          <h2>幹事の微調整 ＆ AIリマインド送信</h2>
-          <p class="lead">選出された幹事が役職別の傾斜金額や飛び入り参加者を設定し、AIが全員へ個別金額を自動リマインドします。</p>
-          <div class="grid2">
-            <div><label class="f">コース総額（円）</label><input type="number" value="${e.totalBill}" onchange="S.event.totalBill=+this.value||30000;render()"></div>
-            <div><label class="f">管理職・多め負担（+円）</label><input type="number" value="${e.managerPlus}" onchange="S.event.managerPlus=+this.value||0;render()"></div>
+  const e = S.event;
+  const shop = getSelectedShop();
+  const isAlacarte = e.planType === 'alacarte';
+  const sumFee = S.members.reduce((acc, m) => acc + calcFee(m), 0);
+  const diff = sumFee - e.totalBill;
+
+  return `<div class="now test-card">
+    <div class="tag-row">
+      <span class="tag human">PHASE 4｜幹事 ➔ AI</span>
+      <span class="owner-pill">担当：${PHASES[4].owner}</span>
+      ${S.reminded ? '<span class="tag done">✓ リマインド送信済</span>' : ''}
+    </div>
+    <h2>リマインド ＆ 傾斜会費確定</h2>
+    <p class="lead">コース有無の分岐や、役職・飲酒有無に応じた傾斜設定（または傾斜なし均等割り）、飛び入り追加を行い、AIで個別リマインド・しおりカード・1時間前案内を一括配信します。</p>
+
+    <!-- ① コース / 単品 分岐 -->
+    <div class="sec-box">
+      <div class="sec-title">① お店の注文形式（条件分岐）</div>
+      <div class="mode-tabs">
+        <button class="mode-btn ${!isAlacarte?'on':''}" onclick="S.event.planType='course';render()">
+          🍽️ コース料理（事前会費を確定）
+          <span class="subtxt">傾斜計算＋PayPay事前案内を実施</span>
+        </button>
+        <button class="mode-btn ${isAlacarte?'on':''}" onclick="S.event.planType='alacarte';render()">
+          🍻 単品注文（会費確定をスキップ）
+          <span class="subtxt">当日会計のため、案内＆リマインドのみ送信</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ② 傾斜設定（コース時のみ表示） -->
+    ${isAlacarte ? `
+      <div class="warnbox">
+        <b>⏭️ 単品注文のため、事前の傾斜会費確定はスキップします。</b><br>
+        当日はお会計確定後、PHASE 6（会計・精算）で金額を入力します。下の参加者追加・リマインド設定だけ確認して送信してください。
+      </div>
+    ` : `
+      <div class="sec-box">
+        <div class="sec-title">② 傾斜パターンの選択（AIおまかせ / 傾斜なし / 手動）</div>
+        <div class="tier-tabs">
+          <button class="tier-btn ${e.feeMode==='auto'?'on':''}" onclick="S.event.feeMode='auto';render()">
+            🤖 AIおまかせ傾斜
+            <span class="subtxt">役職・飲酒有無で算出</span>
+          </button>
+          <button class="tier-btn ${e.feeMode==='even'?'on':''}" onclick="S.event.feeMode='even';render()">
+            ⚖️ 傾斜なし（均等）
+            <span class="subtxt">主役以外は全員同額</span>
+          </button>
+          <button class="tier-btn ${e.feeMode==='manual'?'on':''}" onclick="S.event.feeMode='manual';render()">
+            ✍️ 手動で微調整
+            <span class="subtxt">1人ずつ金額指定</span>
+          </button>
+        </div>
+
+        <div class="grid3">
+          <div>
+            <label class="f">コース総額（円）</label>
+            <input type="number" step="500" value="${e.totalBill}" onchange="S.event.totalBill=Math.max(0,+this.value||0);render()">
           </div>
-          <div style="display:flex;gap:8px;margin-top:10px">
-            <input type="text" id="extra_name" placeholder="飛び入り参加者の名前（例：木村）">
-            <button class="secondary" style="margin-top:0;width:120px" onclick="actionAddExtra()">＋ 人を追加</button>
+          ${e.feeMode === 'auto' ? `
+            <div>
+              <label class="f">管理職 多め（+円）</label>
+              <input type="number" step="500" value="${e.managerPlus}" onchange="S.event.managerPlus=Math.max(0,+this.value||0);render()">
+            </div>
+            <div>
+              <label class="f">ノンアル 割引（-円）</label>
+              <input type="number" step="100" value="${e.nonDrinkDiscount}" onchange="S.event.nonDrinkDiscount=Math.max(0,+this.value||0);render()">
+            </div>
+          ` : `
+            <div style="grid-column:span 2;display:flex;align-items:flex-end">
+              <div class="mut" style="padding:6px 0">
+                ${e.feeMode==='even' ? '※「主役（無料）」以外の全員で総額を均等に割ります。' : '※下の表の金額欄を直接書き換えて調整できます。'}
+              </div>
+            </div>
+          `}
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>メンバー / クエスト</th>
+              <th>区分（補足）</th>
+              <th>飲酒</th>
+              <th style="text-align:right">確定会費</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${S.members.map(m => {
+              const fee = calcFee(m);
+              return `<tr>
+                <td>
+                  <b>${AV[m.id]||'🙂'} ${escapeHtml(m.name)}</b>
+                  <div class="mut" style="font-size:11px">🎯 ${escapeHtml(m.quest)}</div>
+                </td>
+                <td>
+                  <select onchange="actionChangeRole('${m.id}', this.value)" style="padding:4px 6px;font-size:12px">
+                    <option value="member" ${m.role==='member'?'selected':''}>一般（${escapeHtml(m.tenure||'参加')}）</option>
+                    <option value="manager" ${m.role==='manager'?'selected':''}>管理職（多め）</option>
+                    <option value="guest" ${m.role==='guest'?'selected':''}>主役（無料）</option>
+                  </select>
+                </td>
+                <td>
+                  ${m.role==='guest' ? '<span class="mut">—</span>' : `
+                    <button class="chip sm ${m.drinker?'on':''}" onclick="actionToggleDrinker('${m.id}')">
+                      ${m.drinker ? '🍺 飲む' : '🥤 飲まない'}
+                    </button>
+                  `}
+                </td>
+                <td style="text-align:right">
+                  ${(e.feeMode==='manual' && m.role!=='guest')
+                    ? `<input class="manual-inp" type="number" step="100" value="${m.manualFee}" onchange="actionSetManualFee('${m.id}', this.value)"> 円`
+                    : `<b>${fee.toLocaleString()}円</b>${m.role==='guest'?'<span class="badge g">無料</span>':''}`}
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+        <div class="${Math.abs(diff)<=500?'okbox':'warnbox'}" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+          <span>💰 徴収合計：<b>${sumFee.toLocaleString()}円</b> ／ 総額：<b>${e.totalBill.toLocaleString()}円</b></span>
+          <span>${diff===0?'ぴったり！':(diff>0?`差額 +${diff.toLocaleString()}円（余り）`:`差額 ${diff.toLocaleString()}円（不足）`)}</span>
+        </div>
+      </div>
+    `}
+
+    <!-- ③ 人の追加（飛び入り参加） -->
+    <div class="sec-box">
+      <div class="sec-title">③ 飛び入り参加者の追加</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input type="text" id="extra_name" placeholder="名前（例：木村）" style="flex:1;min-width:120px">
+        <select id="extra_role" style="width:125px">
+          <option value="member">一般</option>
+          <option value="manager">管理職</option>
+          <option value="guest">主役(無料)</option>
+        </select>
+        <button class="secondary sm" onclick="actionAddExtra()">＋ 追加する</button>
+      </div>
+    </div>
+
+    <!-- ④ AI通知・リマインド設定 -->
+    <div class="sec-box">
+      <div class="sec-title">④ AI通知・リマインドのオプション</div>
+      <label class="toggle-row">
+        <input type="checkbox" ${e.sendShioriCard?'checked':''} onchange="S.event.sendShioriCard=this.checked;render()">
+        <span>🗺️ <b>旅のしおり風・最終案内カード</b>をチャンネルへ投稿する</span>
+      </label>
+      <label class="toggle-row">
+        <input type="checkbox" ${e.sendQuestDm?'checked':''} onchange="S.event.sendQuestDm=this.checked;render()">
+        <span>🎯 <b>クエスト（役割）別の個別通知</b>を各担当者のDMへ送る</span>
+      </label>
+      <label class="toggle-row">
+        <input type="checkbox" ${e.autoOneHourRemind?'checked':''} onchange="S.event.autoOneHourRemind=this.checked;render()">
+        <span>⏰ <b>開催1時間前</b>に「地図・外観写真・集合目印」を自動投稿する予約を入れる</span>
+      </label>
+      ${!isAlacarte ? `
+        <label class="toggle-row">
+          <input type="checkbox" ${e.paypayEnabled?'checked':''} onchange="S.event.paypayEnabled=this.checked;render()">
+          <span>💳 <b>PayPay・事前集金リンク</b>を各メンバーのDMに自動添付する</span>
+        </label>
+        ${e.paypayEnabled ? `
+          <div style="margin-top:4px;padding-left:22px">
+            <input type="text" value="${escapeHtml(e.paypayUrl)}" onchange="S.event.paypayUrl=this.value" placeholder="https://pay.paypay.ne.jp/...">
           </div>
-          <table>
-            <thead><tr><th>メンバー</th><th>区分</th><th>傾斜会費</th></tr></thead>
-            <tbody>
-              ${S.members.map(m => `<tr>
-                <td>${AV[m.id]||'🙂'} ${m.name}</td>
-                <td>${m.role==='manager'?'管理職（多め）':m.role==='guest'?'主役（無料）':'一般'}</td>
-                <td><b>${calcFee(m).toLocaleString()}円</b></td>
-              </tr>`).join('')}
-            </tbody>
-          </table>
-          <button class="primary ai-btn" onclick="actionToPhase5()">確定金額をAIリマインド送信 ➔ PHASE 5（当日進行）へ ➔</button>
-        </div>`;
-        
+        ` : ''}
+      ` : ''}
+    </div>
+
+    <div class="btn-row">
+      <button class="primary ai-btn" style="margin-top:0" onclick="actionSendReminders()">
+        ${isAlacarte ? '案内 ＆ クエストDMを送信' : '確定金額 ＆ しおり・DMを送信'}
+      </button>
+      <button class="secondary" style="margin-top:0" onclick="actionSendOneHourRemind()">
+        ⏰ 開催1時間前の投稿をテスト実行
+      </button>
+    </div>
+
+    ${S.reminded ? `
+      <div class="okbox" style="margin-top:10px">
+        ✓ Slackチャンネルおよび各メンバーのDMへ通知を送信しました！右側のプレビューで「旅のしおり」「クエスト別DM」「PayPayリンク」を確認できます。
+      </div>
+    ` : ''}
+
+    <button class="primary" onclick="actionToPhase5()">
+      PHASE 5（当日進行・席配置）へ進む ➔
+    </button>
+  </div>`;
 }
 
+function renderRightSlack() {
+  const e = S.event;
+  const shop = getSelectedShop();
+  const u = S.members.find(m => m.id === S.viewUser) || S.members[1];
+  const dms = S.dmMsgs[u.id] || [];
+  const needAction = S.reminded && e.planType === 'course' && calcFee(u) > 0 && !u.paid;
 
-function actionStartRecruit() {
-  if (document.getElementById('in_title')) S.event.title = document.getElementById('in_title').value || S.event.title;
-  if (document.getElementById('in_count')) S.event.headcount = document.getElementById('in_count').value || S.event.headcount;
-  if (document.getElementById('in_area')) S.event.area = document.getElementById('in_area').value || S.event.area;
-  if (document.getElementById('in_scope')) S.event.scope = document.getElementById('in_scope').value;
-  if (document.getElementById('in_method')) S.event.decideMethod = document.getElementById('in_method').value;
+  let bodyHtml = '';
+  if (S.pane === 'chan') {
+    bodyHtml = S.chanMsgs.map(m => `<div class="msg">
+      <div class="av">🤖</div>
+      <div style="flex:1;min-width:0">
+        <div class="mh"><b>${m.from}</b><span class="appb">アプリ</span><span class="mut">${m.time}</span></div>
+        ${m.html ? m.html : `<div class="mt">${escapeHtml(m.text)}</div>`}
+      </div>
+    </div>`).join('');
+  } else {
+    bodyHtml = dms.map(m => `<div class="msg">
+      <div class="av">🤖</div>
+      <div style="flex:1;min-width:0">
+        <div class="mh"><b>${m.from}</b><span class="appb">アプリ</span><span class="mut">${m.time}</span></div>
+        ${m.html ? m.html : `<div class="mt">${escapeHtml(m.text)}</div>`}
+      </div>
+    </div>`).join('');
 
-  S.chanMsgs.push({
-    from: '交流ナビ BOT', time: '10:05',
-    text: '📣 発起人（田中）さんが「' + S.event.title + '」を起案しました！\nエリア：' + S.event.area + '／幹事決定方法：' + (S.event.decideMethod === 'race' ? '幹事選出レース' : 'ランダム選出') + '\n各メンバーのDMに回答ボタンを送りました👇'
-  });
-  S.members.forEach(m => {
-    S.dmMsgs[m.id] = [{
-      from: '交流ナビ BOT', time: '10:05',
-      text: '【' + S.event.title + '】日程とNG食材・ひとことを入力してください（30秒で完了します）。'
-    }];
-  });
-  S.viewUser = 'sato';
-  nextStep(1);
+    if (S.reminded && e.planType === 'course' && calcFee(u) > 0) {
+      bodyHtml += `<div class="blk">
+        <b>💴 会費のお支払い案内：${calcFee(u).toLocaleString()}円</b>
+        ${e.paypayEnabled ? `<div class="mut" style="margin:3px 0">🔗 事前集金リンク：<a href="${escapeHtml(e.paypayUrl)}" target="_blank" style="color:var(--c2)">${escapeHtml(e.paypayUrl)}</a></div>` : ''}
+        ${u.paid
+          ? `<span class="done">✓ 支払い完了報告済み</span>`
+          : `<button class="sb p" onclick="actionPayFromSlack('${u.id}')">PayPayで支払った（報告する）</button>`}
+      </div>`;
+    }
+  }
+
+  return `<div class="slack">
+    <div class="sside">
+      <div class="ws">GDチーム2 Slack</div>
+      <div class="it ${S.pane==='chan'?'on':''}" onclick="S.pane='chan';render()">${e.scope}<span class="dot">${S.chanMsgs.length}</span></div>
+      <div class="it ${S.pane==='dm'?'on':''}" onclick="S.pane='dm';render()">🤖 交流ナビ BOT${needAction?'<span class="dot">!</span>':''}</div>
+      <div class="mut" style="color:#D1C4E9;padding:14px 12px 0;font-size:11px">右側はSlack上の見え方です。メンバーを切り替えると、各担当クエスト別の個別DMも確認できます。</div>
+    </div>
+    <div class="smain">
+      <div class="viewer">👤 <b>誰のSlack画面を見る？</b>（赤丸＝支払い待ち）
+        <div class="chips">
+          ${S.members.map(m => {
+            const dot = S.reminded && e.planType === 'course' && calcFee(m) > 0 && !m.paid;
+            return `<button class="chip sm ${S.viewUser===m.id?'on':''}" onclick="S.viewUser='${m.id}';render()">${AV[m.id]||'🙂'} ${escapeHtml(m.name.split('（')[0])}${dot?'<span class="pd"></span>':''}</button>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="shead">${S.pane === 'chan' ? e.scope : `🤖 交流ナビ BOT（${escapeHtml(u.name)}さんへのDM）`}</div>
+      <div class="sbody">${bodyHtml || '<div class="mut" style="text-align:center;padding:30px">メッセージはまだありません。<br>左の「送信」ボタンを押すと届きます。</div>'}</div>
+    </div>
+  </div>`;
 }
 
-function actionSubmitMemberAnswer(uid) {
+// --- アクション関数 ---
+function actionChangeRole(uid, role) {
   const m = S.members.find(x => x.id === uid);
-  if (m) m.answered = true;
+  if (m) m.role = role;
   render();
 }
 
-function actionToPhase2() {
-  S.members.forEach(m => m.answered = true);
-  nextStep(2);
-}
-
-function actionRunRace() {
-  const cands = S.members.filter(m => m.role !== 'guest');
-  const pick = cands[Math.floor(Math.random() * cands.length)];
-  S.organizer = pick.id;
-  S.raceDone = true;
-  S.members.forEach(m => {
-    if (m.id === pick.id) m.quest = 'メイン幹事（レース勝者）';
-    else if (m.quest === 'メイン幹事') m.quest = '会場サポート';
-  });
+function actionToggleDrinker(uid) {
+  const m = S.members.find(x => x.id === uid);
+  if (m) m.drinker = !m.drinker;
   render();
 }
 
-function actionToPhase3() {
-  if (!S.raceDone) actionRunRace();
-  const shop = SHOPS.find(s => s.id === S.event.selectedShop) || SHOPS[0];
-  const org = S.members.find(x => x.id === S.organizer)?.name || '鈴木';
-  const questLines = S.members.map(m => '・' + m.name + '：【' + m.quest + '】').join('\n');
-  S.chanMsgs.push({
-    from: '交流ナビ BOT', time: '12:00',
-    text: '🎊 【要項確定 ＆ タスク分散クエスト発表】\n📅 日時：' + S.event.decidedDate + '\n🏮 お店：' + shop.name + '（' + shop.price.toLocaleString() + '円）\n👑 メイン幹事：' + org + '\n\n🎲 役割分担クエスト：\n' + questLines + '\n※キャンセル規定：3日前20%・前日50%・当日100%'
-  });
-  nextStep(3);
-}
-
-function actionToPhase4() {
-  nextStep(4);
+function actionSetManualFee(uid, val) {
+  const m = S.members.find(x => x.id === uid);
+  if (m) m.manualFee = Math.max(0, Number(val) || 0);
+  render();
 }
 
 function actionAddExtra() {
   const inp = document.getElementById('extra_name');
+  const roleSel = document.getElementById('extra_role');
   const name = inp.value.trim();
   if (!name) return;
   const id = 'ext_' + Date.now();
   S.members.push({
-    id, name: name + '（追加）', role: 'member', answered: true,
-    dateChoice: '12/11(金)', ng: '特になし', comment: '急遽参加します！', quest: '自由参加枠', paid: false
+    id, name: name + '（追加）', role: roleSel.value, tenure: '追加', drinker: true,
+    answered: true, ng: '特になし', quest: '自由参加枠', manualFee: 5000, paid: false
   });
   S.dmMsgs[id] = [];
   inp.value = '';
   render();
 }
 
-function actionToPhase5() {
+function actionSendReminders() {
+  const e = S.event;
+  const shop = getSelectedShop();
+  const isAlacarte = e.planType === 'alacarte';
+
+  // ① チャンネルに「旅のしおり風・最終案内カード」投稿
+  if (e.sendShioriCard) {
+    const modeLabel = isAlacarte ? '単品注文（当日精算）' : (e.feeMode==='even' ? '均等割り（主役無料）' : e.feeMode==='manual' ? '幹事調整済' : '役職・飲酒有無の傾斜あり');
+    const shioriHtml = `
+      <div class="shiori">
+        <div class="shiori-hd">
+          <span>🗺️ ${escapeHtml(e.title)}｜最終案内しおり</span>
+          <span class="badge b">${escapeHtml(modeLabel)}</span>
+        </div>
+        <div class="shiori-grid">
+          <div class="shiori-item"><div class="shiori-lbl">📅 日時</div><b>${escapeHtml(e.decidedDate)}</b></div>
+          <div class="shiori-item"><div class="shiori-lbl">👥 参加人数</div><b>${S.members.length}名</b></div>
+          <div class="shiori-item" style="grid-column:span 2"><div class="shiori-lbl">🏮 お店・アクセス</div><b>${escapeHtml(shop.name)}</b><br><span class="mut">${escapeHtml(shop.access)}</span></div>
+          <div class="shiori-item" style="grid-column:span 2"><div class="shiori-lbl">💴 会費のご案内</div>${isAlacarte ? '当日は単品注文のため、会計後に金額をご案内します。' : '各メンバーの確定会費（とPayPayリンク）は<b>個別DM</b>でお送りしました！'}</div>
+        </div>
+        ${e.autoOneHourRemind ? '<div class="mut">⏰ 開催1時間前（18:30）に「地図・外観写真・集合目印」を自動投稿します。</div>' : ''}
+      </div>
+    `;
+    S.chanMsgs.push({ from: '交流ナビ BOT', time: '前日 18:00', html: shioriHtml });
+  } else {
+    S.chanMsgs.push({
+      from: '交流ナビ BOT', time: '前日 18:00',
+      text: `🔔 【直前リマインド】明日は「${e.title}」（${e.decidedDate} / ${shop.name}）です！`
+    });
+  }
+
+  // ② 各メンバーへの個別DM（傾斜金額 ＋ PayPayリンク ＋ クエスト別個別通知）
   S.members.forEach(m => {
-    const fee = calcFee(m);
     if (!S.dmMsgs[m.id]) S.dmMsgs[m.id] = [];
+    const fee = calcFee(m);
+    const feeMsg = isAlacarte
+      ? '※今回は単品注文のため、事前のお支払いはありません。'
+      : (m.role === 'guest'
+          ? '✨ 今回は主役枠のため、会費は【0円（無料）】です！思い切り楽しんでください！'
+          : `あなたの確定会費は【${fee.toLocaleString()}円】です。`);
+
     S.dmMsgs[m.id].push({
       from: '交流ナビ BOT', time: '前日 18:00',
-      text: '🔔 【直前リマインド】明日は「' + S.event.title + '」です！\nあなたの傾斜会費は【' + fee.toLocaleString() + '円】です。当日席配置ダッシュボードも公開されました！'
+      text: `🔔 【直前リマインド】明日は「${e.title}」です！\n${feeMsg}`
     });
-  });
-  S.chanMsgs.push({
-    from: '交流ナビ BOT', time: '当日 18:30',
-    text: '🍻 まもなく開宴です！AIが作成した「席配置 ＆ 共通の話題ボード」を公開しました。'
-  });
-  nextStep(5);
-}
 
-function actionShuffleSeats() {
-  S.tableSeed++;
-  S.chanMsgs.push({
-    from: '交流ナビ BOT', time: '20:15',
-    text: '🔄 席替えタイム！AIが新しいテーブル分けとトークテーマを更新しました！'
+    if (e.sendQuestDm) {
+      const qInfo = buildQuestSupportInfo(m);
+      if (qInfo) {
+        S.dmMsgs[m.id].push({
+          from: '交流ナビ BOT', time: '前日 18:01',
+          html: `<div class="blk" style="border-left-color:var(--ai);background:#F5F3FF">
+            <b>${escapeHtml(qInfo.title)}</b><br>
+            <div style="white-space:pre-wrap;margin:4px 0;font-size:12px">${escapeHtml(qInfo.body)}</div>
+            <button class="sb ai" onclick="alert('${escapeHtml(qInfo.btnLabel)}：モックのためデモ通知を表示しました')">${escapeHtml(qInfo.btnLabel)}</button>
+          </div>`
+        });
+      }
+    }
   });
+
+  S.reminded = true;
   render();
 }
 
-function actionToPhase6() {
-  nextStep(6);
+function actionSendOneHourRemind() {
+  const shop = getSelectedShop();
+  const mapHtml = `
+    <div class="map-card">
+      <div style="font-weight:bold;color:var(--ok);margin-bottom:4px">⏰ まもなく開催！あと1時間です（自動投稿）</div>
+      <div style="background:#fff;border:1px solid #BBF7D0;border-radius:8px;padding:8px;margin:6px 0;display:flex;gap:10px;align-items:center">
+        <div style="width:64px;height:52px;border-radius:6px;background:linear-gradient(135deg,#DBEAFE,#BFDBFE);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🏮</div>
+        <div style="font-size:12px">
+          <b>${escapeHtml(shop.name)}</b><br>
+          📍 ${escapeHtml(shop.address)}<br>
+          🚶 ${escapeHtml(shop.access)}
+        </div>
+      </div>
+      <div style="font-size:12px;color:#14532D"><b>👀 集合目印：</b>${escapeHtml(shop.landmark)}</div>
+    </div>
+  `;
+  S.chanMsgs.push({ from: '交流ナビ BOT', time: '当日 18:30', html: mapHtml });
+  S.oneHourSent = true;
+  S.pane = 'chan';
+  render();
 }
 
 function actionPayFromSlack(uid) {
@@ -451,17 +718,9 @@ function actionPayFromSlack(uid) {
   render();
 }
 
-function actionFinishAll() {
-  const org = S.members.find(x => x.id === S.organizer)?.name || '鈴木';
-  S.chanMsgs.push({
-    from: '交流ナビ BOT', time: '翌日 10:00',
-    text: '💐 「' + S.event.title + '」の全精算が完了しました！今回のメイン幹事 ' + org + ' さん、そして役割クエストを担当した皆さんお疲れさまでした！'
-  });
-  S.pane = 'chan';
-  render();
-  alert('PHASE 0〜6 の全シーケンスが完了しました！右側のSlackチャンネルに完了メッセージが投稿されています。');
+function actionToPhase5() {
+  nextStep(5);
 }
-
 
 function render() {
   document.getElementById('app').innerHTML = `
@@ -486,8 +745,8 @@ function render() {
       <div class="testin">
         <b style="color:#92400E">🧪 テスト作業ナビ（担当：細谷）：</b>
         <a class="tb" href="index.html">🏢 統合版（index.html）へ戻る</a>
-        ${4 > 0 ? `<a class="tb" href="phase${4-1}.html">◀ 前のフェーズ（phase${4-1}.html｜担当：${PHASES[4-1].owner}）</a>` : ''}
-        ${4 < 6 ? `<a class="tb" href="phase${4+1}.html">次のフェーズ（phase${4+1}.html｜担当：${PHASES[4+1].owner}）▶</a>` : ''}
+        <a class="tb" href="phase3.html">◀ 前のフェーズ（phase3.html｜担当：山川）</a>
+        <a class="tb" href="phase5.html">次のフェーズ（phase5.html｜担当：末岐）▶</a>
         <button class="tb" style="margin-left:auto" onclick="S=createInitialState(4);render()">🔄 このフェーズをリセット</button>
       </div>
     </div>
