@@ -61,13 +61,17 @@ body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;bac
 .primary:hover{background:#25639c}
 .primary.ai-btn{background:var(--ai)}
 .primary.ai-btn:hover{background:#4527A0}
-.primary:disabled{background:#B8C4D2;cursor:default}
+.primary:disabled{background:#B8C4D2;cursor:not-allowed}
 .secondary{display:block;width:100%;background:#fff;color:var(--c2);border:1px solid var(--c2);border-radius:10px;padding:9px;font-size:13.5px;font-weight:bold;cursor:pointer;margin-top:8px;font-family:inherit;text-align:center;text-decoration:none}
 .secondary:hover{background:#F0F7FF}
 .secondary:disabled{color:#9CA3AF;border-color:#CBD5E1;cursor:default}
 
-.f{display:block;font-weight:bold;font-size:13px;margin:12px 0 4px;color:#1F2937}
+.f{display:flex;align-items:center;gap:6px;font-weight:bold;font-size:13px;margin:12px 0 4px;color:#1F2937}
+.req-badge{font-size:10px;font-weight:bold;padding:1px 6px;border-radius:6px;background:#FEE2E2;color:var(--warn)}
+.opt-badge{font-size:10px;font-weight:bold;padding:1px 6px;border-radius:6px;background:#F3F4F6;color:#6B7280}
 input[type=text],input[type=number],select,textarea{width:100%;border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;font-size:13.5px;font-family:inherit;background:#fff}
+input.invalid{border-color:var(--warn);background:#FEF2F2}
+.err-msg{color:var(--warn);font-size:11.5px;margin-top:4px;font-weight:bold}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:560px){.grid2{grid-template-columns:1fr}}
 
@@ -78,20 +82,30 @@ input[type=text],input[type=number],select,textarea{width:100%;border:1px solid 
 
 /* カレンダーUI */
 .cal-wrap{border:1px solid #CBD5E1;border-radius:10px;padding:10px 12px;background:#F8FAFC;margin-top:4px}
-.cal-head{display:flex;align-items:center;justify-content:center;margin-bottom:8px;gap:8px;flex-wrap:wrap}
-.cal-nav{display:flex;align-items:center;gap:12px}
-.cal-nav button{border:1px solid #CBD5E1;background:#fff;border-radius:6px;padding:3px 9px;cursor:pointer;font-weight:bold;color:#374151}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px;flex-wrap:wrap}
+.cal-nav{display:flex;align-items:center;gap:8px}
+.cal-nav button{border:1px solid #CBD5E1;background:#fff;border-radius:6px;padding:3px 9px;cursor:pointer;font-weight:bold;color:#374151;font-family:inherit;font-size:12px}
 .cal-nav button:hover{background:#EFF6FF;border-color:var(--c2);color:var(--c)}
-.cal-title{font-weight:bold;font-size:14px;color:var(--c);min-width:96px;text-align:center}
+.cal-nav button.today-btn{color:#92400E;border-color:#F59E0B;background:#FFFBEB}
+.cal-nav button.today-btn:hover{background:#FEF3C7}
+.cal-title{font-weight:bold;font-size:14px;color:var(--c);min-width:92px;text-align:center}
+.cal-hint{font-size:11px;color:#6B7280}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.cal-dow{font-size:11px;font-weight:bold;color:#6B7280;padding:3px 0}
+.cal-dow{font-size:11.5px;font-weight:bold;color:#4B5563;padding:4px 0;border:1px solid #E2E8F0;background:#F1F5F9;border-radius:6px;cursor:pointer;font-family:inherit;transition:all .12s}
+.cal-dow:hover{border-color:var(--c2);background:#E0F2FE;color:var(--c)}
 .cal-dow.sun{color:#DC2626}
 .cal-dow.sat{color:#2563EB}
-.cal-day{border:1px solid transparent;background:#fff;border-radius:7px;padding:6px 0;font-size:13px;cursor:pointer;font-family:inherit;transition:all .12s;color:#1F2937}
+.cal-dow.all-sel{background:#DBEAFE;border-color:var(--c2);color:var(--c)}
+.cal-day{position:relative;border:1px solid transparent;background:#fff;border-radius:7px;padding:6px 0;font-size:13px;cursor:pointer;font-family:inherit;transition:all .12s;color:#1F2937}
 .cal-day:hover{border-color:var(--c2);background:#EFF6FF}
-.cal-day.sun{color:#DC2626}
+.cal-day.sun,.cal-day.hol{color:#DC2626}
 .cal-day.sat{color:#2563EB}
+.cal-day.hol.sat{color:#DC2626}
+.cal-day.today{border:2px solid #F59E0B;background:#FFFBEB;font-weight:bold}
+.cal-day.today::after{content:'';position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:#F59E0B}
 .cal-day.sel{background:var(--c2);color:#fff;font-weight:bold;border-color:var(--c);box-shadow:0 2px 5px rgba(46,117,182,.25)}
+.cal-day.today.sel{border:2px solid #F59E0B;background:var(--c2);color:#fff}
+.cal-day.today.sel::after{background:#FDE047}
 .cal-day.empty{background:transparent;cursor:default;pointer-events:none}
 .cal-selected{margin-top:8px;padding-top:8px;border-top:1px dashed #CBD5E1}
 .cal-selected-hd{font-size:11.5px;color:#4B5563;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
@@ -194,6 +208,89 @@ const TOPICS = [
   { theme: '🚀 AI活用＆チーム制作の裏話', q: '今回の開発・業務で一番「助かった！」と思った工夫は？' }
 ];
 
+function getTodayIso() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
+
+/* 日本の祝日判定（固定祝日・ハッピーマンデー・春分/秋分・振替休日・国民の休日） */
+const HOLIDAY_CACHE = {};
+function getJapaneseHolidaysMap(year) {
+  if (HOLIDAY_CACHE[year]) return HOLIDAY_CACHE[year];
+  const map = {};
+  const add = (m, d, name) => {
+    const key = `${year}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    map[key] = name;
+  };
+  const nthMonday = (m, n) => {
+    const firstDow = new Date(year, m - 1, 1).getDay();
+    return 1 + ((8 - firstDow) % 7) + (n - 1) * 7;
+  };
+
+  // 固定祝日
+  add(1, 1, '元日');
+  add(2, 11, '建国記念の日');
+  if (year >= 2020) add(2, 23, '天皇誕生日');
+  add(4, 29, '昭和の日');
+  add(5, 3, '憲法記念日');
+  add(5, 4, 'みどりの日');
+  add(5, 5, 'こどもの日');
+  add(8, 11, '山の日');
+  add(11, 3, '文化の日');
+  add(11, 23, '勤労感謝の日');
+
+  // ハッピーマンデー
+  add(1, nthMonday(1, 2), '成人の日');
+  add(7, nthMonday(7, 3), '海の日');
+  add(9, nthMonday(9, 3), '敬老の日');
+  add(10, nthMonday(10, 2), 'スポーツの日');
+
+  // 春分の日・秋分の日
+  const shunbun = Math.floor(20.8431 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
+  const shubun = Math.floor(23.2488 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
+  add(3, shunbun, '春分の日');
+  add(9, shubun, '秋分の日');
+
+  // 振替休日
+  const baseKeys = Object.keys(map).sort();
+  baseKeys.forEach(k => {
+    const [y, m, d] = k.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    if (dt.getDay() === 0) {
+      const next = new Date(y, m - 1, d + 1);
+      while (true) {
+        const nk = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}`;
+        if (!map[nk]) {
+          map[nk] = '振替休日';
+          break;
+        }
+        next.setDate(next.getDate() + 1);
+      }
+    }
+  });
+
+  // 国民の休日（前日と翌日が祝日の平日）
+  for (let m = 1; m <= 12; m++) {
+    const last = new Date(year, m, 0).getDate();
+    for (let d = 2; d < last; d++) {
+      const cur = `${year}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const prev = `${year}-${String(m).padStart(2, '0')}-${String(d - 1).padStart(2, '0')}`;
+      const next = `${year}-${String(m).padStart(2, '0')}-${String(d + 1).padStart(2, '0')}`;
+      if (!map[cur] && map[prev] && map[next] && new Date(year, m - 1, d).getDay() !== 0) {
+        map[cur] = '国民の休日';
+      }
+    }
+  }
+
+  HOLIDAY_CACHE[year] = map;
+  return map;
+}
+
+function getHolidayName(iso) {
+  const y = Number(iso.split('-')[0]);
+  return getJapaneseHolidaysMap(y)[iso] || '';
+}
+
 function formatDateLabel(iso) {
   const [y, m, d] = iso.split('-').map(Number);
   const dt = new Date(y, m - 1, d);
@@ -201,6 +298,7 @@ function formatDateLabel(iso) {
 }
 
 function createInitialState(defaultPhase = 0) {
+  const now = new Date();
   const defaultSelected = ['2026-12-11', '2026-12-18', '2026-12-22'];
   return {
     phase: defaultPhase,
@@ -209,14 +307,15 @@ function createInitialState(defaultPhase = 0) {
     initiator: 'tanaka',
     organizer: 'suzuki',
     raceDone: false,
-    calYear: 2026,
-    calMonth: 11, // 0-indexed (11 = 12月)
+    calYear: now.getFullYear(),
+    calMonth: now.getMonth(),
     event: {
       title: '制作10課・GDチーム2 決起会',
       headcount: '6〜10名',
       selectedDates: [...defaultSelected],
       dates: defaultSelected.map(d => formatDateLabel(d)),
-      area: '新宿駅周辺（個室居酒屋）',
+      area: '新宿駅周辺',
+      shopImage: '個室居酒屋',
       scope: '#gd-team2-飲み会連絡',
       decideMethod: 'race',
       decidedDate: '12/11(金)',
@@ -260,6 +359,31 @@ function toggleDate(iso) {
   render();
 }
 
+function getMonthDatesByDow(year, month, targetDow) {
+  const lastDay = new Date(year, month + 1, 0).getDate();
+  const list = [];
+  for (let day = 1; day <= lastDay; day++) {
+    if (new Date(year, month, day).getDay() === targetDow) {
+      list.push(`${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`);
+    }
+  }
+  return list;
+}
+
+function toggleWeekday(targetDow) {
+  const targets = getMonthDatesByDow(S.calYear, S.calMonth, targetDow);
+  const allSelected = targets.length > 0 && targets.every(iso => S.event.selectedDates.includes(iso));
+  if (allSelected) {
+    S.event.selectedDates = S.event.selectedDates.filter(iso => !targets.includes(iso));
+  } else {
+    targets.forEach(iso => {
+      if (!S.event.selectedDates.includes(iso)) S.event.selectedDates.push(iso);
+    });
+  }
+  syncEventDates();
+  render();
+}
+
 function jumpToDateMonth(iso) {
   const [y, m] = iso.split('-').map(Number);
   if (S.calYear !== y || S.calMonth !== m - 1) {
@@ -267,6 +391,13 @@ function jumpToDateMonth(iso) {
     S.calMonth = m - 1;
     render();
   }
+}
+
+function jumpToThisMonth() {
+  const now = new Date();
+  S.calYear = now.getFullYear();
+  S.calMonth = now.getMonth();
+  render();
 }
 
 function changeMonth(delta) {
@@ -281,22 +412,44 @@ function changeMonth(delta) {
   render();
 }
 
+function onAreaInput(val) {
+  S.event.area = val;
+  const isAreaEmpty = !val.trim();
+  const inp = document.getElementById('in_area');
+  const err = document.getElementById('area_err');
+  const btn = document.getElementById('btn_start_recruit');
+  if (inp) inp.classList.toggle('invalid', isAreaEmpty);
+  if (err) err.style.display = isAreaEmpty ? 'block' : 'none';
+  if (btn) btn.disabled = isAreaEmpty || S.event.selectedDates.length === 0;
+}
+
 function renderCalendar() {
   const y = S.calYear;
   const m = S.calMonth;
   const firstDow = new Date(y, m, 1).getDay();
   const lastDay = new Date(y, m + 1, 0).getDate();
+  const todayIso = getTodayIso();
 
-  let cells = DOW.map((d, i) => `<div class="cal-dow ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join('');
+  let cells = DOW.map((d, i) => {
+    const targets = getMonthDatesByDow(y, m, i);
+    const allSel = targets.length > 0 && targets.every(iso => S.event.selectedDates.includes(iso));
+    const cls = ['cal-dow', i === 0 ? 'sun' : '', i === 6 ? 'sat' : '', allSel ? 'all-sel' : ''].filter(Boolean).join(' ');
+    return `<button type="button" class="${cls}" title="${m + 1}月の${d}曜日を一括選択／解除" onclick="toggleWeekday(${i})">${d}</button>`;
+  }).join('');
+
   for (let i = 0; i < firstDow; i++) {
     cells += `<div class="cal-day empty"></div>`;
   }
   for (let day = 1; day <= lastDay; day++) {
     const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
     const dow = (firstDow + day - 1) % 7;
+    const holName = getHolidayName(iso);
+    const isToday = iso === todayIso;
     const isSel = S.event.selectedDates.includes(iso);
-    const cls = ['cal-day', dow === 0 ? 'sun' : '', dow === 6 ? 'sat' : '', isSel ? 'sel' : ''].filter(Boolean).join(' ');
-    cells += `<button type="button" class="${cls}" onclick="toggleDate('${iso}')">${day}</button>`;
+    const cls = ['cal-day', dow === 0 ? 'sun' : '', dow === 6 ? 'sat' : '', holName ? 'hol' : '', isToday ? 'today' : '', isSel ? 'sel' : ''].filter(Boolean).join(' ');
+    const titles = [isToday ? '今日' : '', holName].filter(Boolean);
+    const titleAttr = titles.length ? ` title="${titles.join('・')}"` : '';
+    cells += `<button type="button" class="${cls}"${titleAttr} onclick="toggleDate('${iso}')">${day}</button>`;
   }
 
   const pills = S.event.selectedDates.length
@@ -309,7 +462,9 @@ function renderCalendar() {
         <button type="button" onclick="changeMonth(-1)">◀</button>
         <span class="cal-title">${y}年 ${m + 1}月</span>
         <button type="button" onclick="changeMonth(1)">▶</button>
+        <button type="button" class="today-btn" onclick="jumpToThisMonth()">今月</button>
       </div>
+      <span class="cal-hint">※曜日クリックで一括選択／解除</span>
     </div>
     <div class="cal-grid">${cells}</div>
     <div class="cal-selected">
@@ -426,21 +581,30 @@ function renderStepper() {
 
 function renderLeftPanel() {
   const e = S.event;
+  const isAreaEmpty = !e.area.trim();
+  const canProceed = !isAreaEmpty && e.selectedDates.length > 0;
   return `<div class="now test-card">
     <div class="tag-row"><span class="tag human">PHASE 0｜人間：発起人</span><span class="owner-pill">担当：${PHASES[0].owner}</span></div>
     <h2>飲み会の枠組みを初期設定しよう</h2>
-    <p class="lead">発起人は「人数・日程・お店イメージ・募集範囲・幹事の決め方」だけ入力して募集を開始します。</p>
+    <p class="lead">発起人は「人数・日程・エリア・お店イメージ・募集範囲・幹事の決め方」を入力して募集を開始します。</p>
     <div class="grid2">
       <div><label class="f">イベント名</label><input type="text" id="in_title" value="${e.title}" oninput="S.event.title=this.value"></div>
       <div><label class="f">想定人数</label><input type="text" id="in_count" value="${e.headcount}" oninput="S.event.headcount=this.value"></div>
     </div>
     <div>
-      <label class="f">候補日程（カレンダーから複数日クリックで選択）</label>
+      <label class="f">候補日程（カレンダーから複数日クリックで選択）<span class="req-badge">必須</span></label>
       ${renderCalendar()}
     </div>
-    <div>
-      <label class="f">エリア・お店イメージ</label>
-      <input type="text" id="in_area" value="${e.area}" oninput="S.event.area=this.value">
+    <div class="grid2">
+      <div>
+        <label class="f">エリア<span class="req-badge">必須</span></label>
+        <input type="text" id="in_area" class="${isAreaEmpty ? 'invalid' : ''}" value="${e.area}" placeholder="例：新宿駅周辺" oninput="onAreaInput(this.value)">
+        <div id="area_err" class="err-msg" style="display:${isAreaEmpty ? 'block' : 'none'}">※エリアを入力してください</div>
+      </div>
+      <div>
+        <label class="f">お店イメージ<span class="opt-badge">任意</span></label>
+        <input type="text" id="in_shop_image" value="${e.shopImage}" placeholder="例：個室居酒屋、イタリアンなど" oninput="S.event.shopImage=this.value">
+      </div>
     </div>
     <div class="grid2">
       <div><label class="f">募集範囲（公開先チャンネル）</label>
@@ -456,7 +620,7 @@ function renderLeftPanel() {
         </select>
       </div>
     </div>
-    <button class="primary" onclick="actionStartRecruit()" ${e.selectedDates.length === 0 ? 'disabled' : ''}>募集を開始して PHASE 1（参加者入力）へ進む ➔</button>
+    <button id="btn_start_recruit" class="primary" onclick="actionStartRecruit()" ${!canProceed ? 'disabled' : ''}>募集を開始して PHASE 1（参加者入力）へ進む ➔</button>
   </div>`;
 }
 
@@ -465,15 +629,22 @@ function actionStartRecruit() {
     alert('候補日程を1日以上選択してください。');
     return;
   }
+  const areaVal = (document.getElementById('in_area')?.value ?? S.event.area).trim();
+  if (!areaVal) {
+    alert('エリアを入力してください。');
+    return;
+  }
   if (document.getElementById('in_title')) S.event.title = document.getElementById('in_title').value || S.event.title;
   if (document.getElementById('in_count')) S.event.headcount = document.getElementById('in_count').value || S.event.headcount;
-  if (document.getElementById('in_area')) S.event.area = document.getElementById('in_area').value || S.event.area;
+  S.event.area = areaVal;
+  if (document.getElementById('in_shop_image')) S.event.shopImage = document.getElementById('in_shop_image').value.trim();
   if (document.getElementById('in_scope')) S.event.scope = document.getElementById('in_scope').value;
   if (document.getElementById('in_method')) S.event.decideMethod = document.getElementById('in_method').value;
 
+  const shopImageText = S.event.shopImage ? `（${S.event.shopImage}）` : '';
   S.chanMsgs.push({
     from: '交流ナビ BOT', time: '10:05',
-    text: '📣 発起人（田中）さんが「' + S.event.title + '」を起案しました！\n候補日程：' + S.event.dates.join(' / ') + '\nエリア：' + S.event.area + '／幹事決定方法：' + (S.event.decideMethod === 'race' ? '幹事選出レース' : 'ランダム選出') + '\n各メンバーのDMに回答ボタンを送りました👇'
+    text: '📣 発起人（田中）さんが「' + S.event.title + '」を起案しました！\n候補日程：' + S.event.dates.join(' / ') + '\nエリア：' + S.event.area + shopImageText + '／幹事決定方法：' + (S.event.decideMethod === 'race' ? '幹事選出レース' : 'ランダム選出') + '\n各メンバーのDMに回答ボタンを送りました👇'
   });
   S.members.forEach(m => {
     S.dmMsgs[m.id] = [{
